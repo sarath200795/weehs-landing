@@ -332,6 +332,17 @@
     return '/pay/?product=' + encodeURIComponent(id);
   }
 
+  function assetUrl(path) {
+    if (!path) return '';
+    if (/^(?:[a-z]+:)?\/\//i.test(path) || path.charAt(0) === '/' || path.indexOf('../') === 0) return path;
+    var nested = /\/(?:pay|privacy|terms)(?:\/|$)/.test(location.pathname);
+    return (nested ? '../' : '') + path;
+  }
+
+  function bankConfigured(bank) {
+    return !!(bank && String(bank.accountNumber || '').trim());
+  }
+
   /* ── 5. Amazon-style product catalogue ─────────────────────────────────── */
   function initProducts() {
     var catalog = $('[data-product-catalog]');
@@ -984,10 +995,13 @@
       });
     }
 
-    function fieldRow(label, value, key) {
+    function fieldRow(label, value, key, copyable) {
+      var copyBtn = copyable
+        ? '<button class="btn btn-outline" type="button" data-copy="' + esc(value) + '">Copy</button>'
+        : '';
       return '<div class="pay-field">' +
         '<div><span>' + esc(label) + '</span><strong data-pay-value="' + esc(key) + '">' + esc(value) + '</strong></div>' +
-        '<button class="btn btn-outline" type="button" data-copy="' + esc(value) + '">Copy</button>' +
+        copyBtn +
       '</div>';
     }
 
@@ -1008,27 +1022,35 @@
       var bankPanel = $('[data-pay-panel="bank"]', root);
 
       if (upiPanel) {
-        var qr = upi.qrImage
-          ? '<img class="pay-qr" src="' + esc(upi.qrImage) + '" alt="UPI QR code for ' + esc(upi.payeeName || 'WE EHS') + '">'
+        var qrSrc = assetUrl(upi.qrImage);
+        var qr = qrSrc
+          ? '<img class="pay-qr" src="' + esc(qrSrc) + '" alt="UPI QR code for ' + esc(upi.payeeName || 'WE EHS') + '" width="439" height="439">'
           : '<div class="pay-qr-slot" data-qr-slot>QR code pending setup</div>';
         upiPanel.innerHTML =
           '<div class="pay-upi-grid">' +
             '<div>' +
-              fieldRow('UPI ID', upi.id || 'UPI ID pending setup', 'upi-id') +
-              fieldRow('Payee name', upi.payeeName || 'WE EHS', 'upi-name') +
-              '<p class="hint">Pay the amount shown for the selected platform, then share the UTR below so the service can be activated.</p>' +
+              fieldRow('UPI ID', upi.id || 'UPI ID pending setup', 'upi-id', !!upi.id) +
+              fieldRow('Payee name', upi.payeeName || 'WE EHS', 'upi-name', false) +
+              '<p class="hint">Scan the QR code or pay the UPI ID for the amount shown, then share the UTR below so the service can be activated.</p>' +
             '</div>' +
             qr +
           '</div>';
       }
 
       if (bankPanel) {
-        bankPanel.innerHTML =
-          fieldRow('Account name', bank.accountName || 'Account details pending setup', 'account-name') +
-          fieldRow('Account number', bank.accountNumber || 'Account details pending setup', 'account-number') +
-          fieldRow('IFSC code', bank.ifsc || 'Account details pending setup', 'ifsc') +
-          fieldRow('Bank name', bank.bankName || 'Account details pending setup', 'bank-name') +
-          fieldRow('Branch', bank.branch || 'Account details pending setup', 'branch');
+        if (bankConfigured(bank)) {
+          bankPanel.innerHTML =
+            fieldRow('Account name', bank.accountName || '', 'account-name', !!bank.accountName) +
+            fieldRow('Account number', bank.accountNumber || '', 'account-number', true) +
+            fieldRow('IFSC code', bank.ifsc || '', 'ifsc', !!bank.ifsc) +
+            fieldRow('Bank name', bank.bankName || '', 'bank-name', !!bank.bankName) +
+            fieldRow('Branch', bank.branch || '', 'branch', !!bank.branch);
+        } else {
+          bankPanel.innerHTML =
+            '<div class="pay-bank-note" data-bank-invoice>' +
+              '<p>Bank transfer (NEFT / IMPS / RTGS) details are provided on your formal tax invoice. Email <a href="mailto:info@weehs.org">info@weehs.org</a> or call <a href="tel:+917793966625">+91 77939 66625</a> to request an invoice.</p>' +
+            '</div>';
+        }
       }
 
       var utrProduct = $('[data-utr-product]', root);
