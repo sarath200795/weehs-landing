@@ -211,6 +211,7 @@
     var stage = $('[data-shot-stage]');
     if (!stage || !allShots.length) return;
     var dotsBox = $('[data-shot-dots]');
+    var tabsBox = $('[data-shot-tabs]');
     var captionEl = $('[data-shot-caption]');
     var urlEl = $('[data-shot-url]');
     var index = 0, timer = null, paused = false;
@@ -220,25 +221,47 @@
         '" alt="' + esc(s.caption) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">';
     }).join('');
 
-    dotsBox.innerHTML = allShots.map(function (s, i) {
-      return '<button type="button" role="tab" class="shot-dot' + (i === 0 ? ' is-active' : '') +
-        '" data-i="' + i + '" aria-selected="' + (i === 0) + '" aria-label="' + esc(s.caption) + '"></button>';
-    }).join('');
+    if (tabsBox) {
+      tabsBox.innerHTML = PRODUCTS.map(function (p, i) {
+        return '<button type="button" role="tab" class="shot-tab' + (i === 0 ? ' is-active' : '') +
+          '" data-product="' + esc(p.id) + '" aria-selected="' + (i === 0) + '">' + esc(p.name) + '</button>';
+      }).join('');
+    }
 
     var imgs = $$('.shot', stage);
-    var dots = $$('.shot-dot', dotsBox);
+
+    function firstIndexFor(productId) {
+      for (var n = 0; n < allShots.length; n++) {
+        if (allShots[n].product.id === productId) return n;
+      }
+      return 0;
+    }
+
+    function renderDots(productId) {
+      if (!dotsBox) return;
+      dotsBox.innerHTML = allShots.map(function (s, i) {
+        if (s.product.id !== productId) return '';
+        return '<button type="button" role="tab" class="shot-dot' + (i === index ? ' is-active' : '') +
+          '" data-i="' + i + '" aria-selected="' + (i === index) + '" aria-label="' + esc(s.caption) + '"></button>';
+      }).join('');
+    }
 
     function show(i) {
       index = (i + allShots.length) % allShots.length;
       imgs.forEach(function (img, n) { img.classList.toggle('is-active', n === index); });
-      dots.forEach(function (d, n) {
-        d.classList.toggle('is-active', n === index);
-        d.setAttribute('aria-selected', String(n === index));
-      });
       var shot = allShots[index];
-      captionEl.textContent = shot.caption;
-      urlEl.textContent = appHost(shot.product);
-      $('.shots-frame').style.setProperty('--shot-accent', shot.product.color);
+      renderDots(shot.product.id);
+      if (tabsBox) {
+        $$('.shot-tab', tabsBox).forEach(function (tab) {
+          var on = tab.getAttribute('data-product') === shot.product.id;
+          tab.classList.toggle('is-active', on);
+          tab.setAttribute('aria-selected', String(on));
+        });
+      }
+      if (captionEl) captionEl.textContent = shot.caption;
+      if (urlEl) urlEl.textContent = appHost(shot.product);
+      var frameEl = $('.shots-frame');
+      if (frameEl) frameEl.style.setProperty('--shot-accent', shot.product.color);
     }
 
     function tick() { if (!paused) show(index + 1); }
@@ -249,12 +272,22 @@
       }
     }
 
-    $('[data-shot-next]').addEventListener('click', function () { show(index + 1); restart(); });
-    $('[data-shot-prev]').addEventListener('click', function () { show(index - 1); restart(); });
-    dotsBox.addEventListener('click', function (e) {
-      var b = e.target.closest('.shot-dot');
-      if (b) { show(+b.dataset.i); restart(); }
-    });
+    var nextBtn = $('[data-shot-next]');
+    var prevBtn = $('[data-shot-prev]');
+    if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1); restart(); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1); restart(); });
+    if (dotsBox) {
+      dotsBox.addEventListener('click', function (e) {
+        var b = e.target.closest('.shot-dot');
+        if (b) { show(+b.dataset.i); restart(); }
+      });
+    }
+    if (tabsBox) {
+      tabsBox.addEventListener('click', function (e) {
+        var tab = e.target.closest('.shot-tab');
+        if (tab) { show(firstIndexFor(tab.getAttribute('data-product'))); restart(); }
+      });
+    }
 
     var frame = $('.shots');
     frame.addEventListener('mouseenter', function () { paused = true; });
@@ -286,44 +319,138 @@
     });
   }
 
-  /* ── 5. Product cards ──────────────────────────────────────────────────── */
+  function paymentConfig() {
+    return window.PAYMENT_CONFIG || { products: {}, upi: {}, bank: {} };
+  }
+
+  function productPrice(id) {
+    var item = (paymentConfig().products || {})[id] || {};
+    return item.priceLabel || 'Price on request';
+  }
+
+  function payHref(id) {
+    return '/pay/?product=' + encodeURIComponent(id);
+  }
+
+  function assetUrl(path) {
+    if (!path) return '';
+    if (/^(?:[a-z]+:)?\/\//i.test(path) || path.charAt(0) === '/' || path.indexOf('../') === 0) return path;
+    var nested = /\/(?:pay|privacy|terms)(?:\/|$)/.test(location.pathname);
+    return (nested ? '../' : '') + path;
+  }
+
+  function bankConfigured(bank) {
+    return !!(bank && String(bank.accountNumber || '').trim());
+  }
+
+  /* ── 5. Amazon-style product catalogue ─────────────────────────────────── */
   function initProducts() {
-    var grid = $('[data-product-grid]');
-    if (!grid) return;
-
-    grid.insertAdjacentHTML('beforeend', PRODUCTS.map(function (p) {
-      return '' +
-        '<article class="product-card' + (p.featured ? ' is-featured' : '') + '" style="--accent:' + esc(p.color) + '">' +
-          (p.featured ? '<span class="ribbon">All modules</span>' : '') +
-          '<div class="product-head">' +
-            productMarkHtml(p) +
-            '<div><h3>' + esc(p.name) + '</h3><p class="product-tagline">' + esc(p.tagline) + '</p></div>' +
-          '</div>' +
-          '<p class="product-summary">' + esc(p.summary) + '</p>' +
-          '<ul class="product-features">' +
-            p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') +
-          '</ul>' +
-          '<p class="product-ideal"><span>Built for</span> ' + esc(p.idealFor) + '</p>' +
-          '<div class="product-actions">' +
-            '<button class="btn btn-primary" type="button" data-open-trial="' + esc(p.id) + '">Start free trial</button>' +
-            '<button class="btn btn-outline" type="button" data-open-enquiry="' + esc(p.id) + '">Enquire</button>' +
-          '</div>' +
-          '<a class="product-peek" href="' + esc(appLink(p, 'login')) + '" target="_blank" rel="noopener">' +
-            'Open the live app &#8599; <span class="product-host">' + esc(appHost(p)) + '</span>' +
-          '</a>' +
-        '</article>';
-    }).join(''));
-
+    var catalog = $('[data-product-catalog]');
     var footer = $('[data-footer-products]');
     if (footer) {
       footer.innerHTML = PRODUCTS.map(function (p) {
-        return '<li><button type="button" class="linkish" data-open-trial="' + esc(p.id) + '">' + esc(p.name) + '</button></li>';
+        return '<li><a href="#products" data-select-product="' + esc(p.id) + '">' + esc(p.name) + '</a></li>';
       }).join('');
     }
 
     $$('[data-product-options]').forEach(function (sel) {
-      sel.innerHTML = '<option value="">Select a product…</option>' + productOptionsHtml(null);
+      sel.innerHTML = '<option value="">Select a platform…</option>' + productOptionsHtml(null);
     });
+
+    if (!catalog || !PRODUCTS.length) return;
+
+    var selectedId = PRODUCTS[0].id;
+    var shotIndex = 0;
+
+    catalog.innerHTML =
+      '<div class="catalog-nav" data-catalog-nav role="tablist" aria-label="Choose a platform"></div>' +
+      '<div class="catalog-detail" data-catalog-detail></div>';
+
+    var nav = $('[data-catalog-nav]', catalog);
+    var detail = $('[data-catalog-detail]', catalog);
+
+    function renderNav() {
+      nav.innerHTML = PRODUCTS.map(function (p) {
+        var on = p.id === selectedId;
+        return '<button type="button" role="tab" class="catalog-tab' + (on ? ' is-active' : '') +
+          '" data-select-product="' + esc(p.id) + '" aria-selected="' + on + '">' +
+          productMarkHtml(p) +
+          '<span><strong>' + esc(p.name) + '</strong><em>' + esc(p.tagline) + '</em></span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function renderDetail() {
+      var p = byId[selectedId] || PRODUCTS[0];
+      var screens = p.screens || [];
+      if (shotIndex >= screens.length) shotIndex = 0;
+      var shot = screens[shotIndex] || { src: '', caption: p.name };
+      var price = productPrice(p.id);
+
+      detail.innerHTML =
+        '<div class="catalog-gallery">' +
+          '<div class="catalog-thumbs" role="tablist" aria-label="Product screens">' +
+            screens.map(function (s, i) {
+              return '<button type="button" class="catalog-thumb' + (i === shotIndex ? ' is-active' : '') +
+                '" data-shot-index="' + i + '" aria-label="' + esc(s.caption) + '">' +
+                '<img src="' + esc(s.src) + '" alt="" loading="lazy" decoding="async">' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          '<figure class="catalog-stage">' +
+            '<img src="' + esc(shot.src) + '" alt="' + esc(shot.caption) + '" decoding="async">' +
+            '<figcaption>' + esc(shot.caption) + '</figcaption>' +
+          '</figure>' +
+        '</div>' +
+        '<div class="catalog-info">' +
+          '<p class="catalog-category">' + esc(p.tagline) + '</p>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p class="catalog-summary">' + esc(p.summary) + '</p>' +
+          '<ul class="catalog-specs">' +
+            p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') +
+          '</ul>' +
+          '<p class="catalog-ideal"><span>Built for</span> ' + esc(p.idealFor) + '</p>' +
+          '<p class="catalog-price"><span>Price</span> <strong data-product-price>' + esc(price) + '</strong></p>' +
+        '</div>' +
+        '<aside class="buy-box">' +
+          '<p class="buy-box-kicker">Commercial terms</p>' +
+          '<p class="buy-box-price" data-product-price>' + esc(price) + '</p>' +
+          '<p class="buy-box-note">Monthly subscription for this platform.</p>' +
+          '<button class="btn btn-primary btn-lg btn-block" type="button" data-open-enquiry="' + esc(p.id) + '">Enquire</button>' +
+          '<a class="buy-box-pay" href="' + esc(payHref(p.id)) + '">Proceed to payment</a>' +
+        '</aside>';
+    }
+
+    function selectProduct(id) {
+      if (!byId[id]) return;
+      selectedId = id;
+      shotIndex = 0;
+      renderNav();
+      renderDetail();
+    }
+
+    catalog.addEventListener('click', function (e) {
+      var tab = e.target.closest('[data-select-product]');
+      if (tab && catalog.contains(tab)) {
+        selectProduct(tab.getAttribute('data-select-product'));
+        return;
+      }
+      var thumb = e.target.closest('[data-shot-index]');
+      if (thumb) {
+        shotIndex = +thumb.getAttribute('data-shot-index');
+        renderDetail();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var jump = e.target.closest('[data-select-product]');
+      if (jump && !catalog.contains(jump)) {
+        selectProduct(jump.getAttribute('data-select-product'));
+      }
+    });
+
+    renderNav();
+    renderDetail();
   }
 
   /* ── 6. Modal engine ───────────────────────────────────────────────────── */
@@ -757,7 +884,7 @@
             '<p class="hint">Need it sooner? Call <a href="tel:' + esc(CONFIG.salesPhone.replace(/\s/g, '')) + '">' + esc(CONFIG.salesPhone) + '</a>.</p>' +
             '<div class="modal-actions">' +
               '<button class="btn btn-primary btn-lg" type="button" data-modal-close data-autofocus>Close</button>' +
-              '<button class="btn btn-outline btn-lg" type="button" data-open-trial="' + esc(data.product) + '">Start the trial anyway</button>' +
+              '<a class="btn btn-outline btn-lg" href="' + esc(payHref(data.product)) + '">Proceed to payment</a>' +
             '</div>'
           );
         });
@@ -783,23 +910,10 @@
   /* ── Wiring ────────────────────────────────────────────────────────────── */
   function initGlobalClicks() {
     document.addEventListener('click', function (e) {
-      var trial = e.target.closest('[data-open-trial]');
-      if (trial) { e.preventDefault(); openTrial(trial.getAttribute('data-open-trial')); return; }
-
       var enq = e.target.closest('[data-open-enquiry]');
       if (enq) { e.preventDefault(); openEnquiry(enq.getAttribute('data-open-enquiry')); return; }
 
-      if (e.target.closest('[data-open-signin]')) { e.preventDefault(); stepSignIn(session ? byId[session.productId] : null); return; }
-      if (e.target.closest('[data-session-logout]')) { e.preventDefault(); openFeedback(); return; }
-
-      var openWs = e.target.closest('[data-session-open]');
-      if (openWs && session) {
-        var wsProduct = byId[session.productId] || { hosting: session.app, domain: session.app };
-        window.open(appLink(wsProduct, 'login'), '_blank', 'noopener');
-        return;
-      }
-
-      var navLink = e.target.closest('.site-nav a');
+      var navLink = e.target.closest('.site-nav a, .site-nav button');
       if (navLink) document.body.classList.remove('nav-open');
     });
 
@@ -815,8 +929,8 @@
   function initStatics() {
     $$('[data-trial-days]').forEach(function (n) { n.textContent = CONFIG.trialDays; });
     var y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
-    var em = $('[data-sales-email]'); if (em) { em.textContent = CONFIG.salesEmail; em.href = 'mailto:' + CONFIG.salesEmail; }
-    var ph = $('[data-sales-phone]'); if (ph) { ph.textContent = CONFIG.salesPhone; ph.href = 'tel:' + CONFIG.salesPhone.replace(/\s/g, ''); }
+    $$('[data-sales-email]').forEach(function (em) { em.textContent = CONFIG.salesEmail; em.href = 'mailto:' + CONFIG.salesEmail; });
+    $$('[data-sales-phone]').forEach(function (ph) { ph.textContent = CONFIG.salesPhone; ph.href = 'tel:' + CONFIG.salesPhone.replace(/\s/g, ''); });
   }
 
   // Console helper for whoever is collecting leads before a backend exists.
@@ -841,12 +955,177 @@
     endTrialSession: endSession
   };
 
+  function copyValue(text, btn) {
+    function done() {
+      var prev = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = prev; }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done)['catch'](function () { done(); });
+    } else {
+      done();
+    }
+  }
+
+  function initPayPage() {
+    var root = $('[data-pay-page]');
+    if (!root || !PRODUCTS.length) return;
+
+    var cfg = paymentConfig();
+    var params = new URLSearchParams(location.search);
+    var selectedId = byId[params.get('product')] ? params.get('product') : PRODUCTS[0].id;
+    var method = 'upi';
+
+    var select = $('[data-pay-product]', root);
+    var summary = $('[data-pay-summary]', root);
+    var priceEl = $('[data-pay-price]', root);
+
+    if (select) {
+      select.innerHTML = PRODUCTS.map(function (p) {
+        return '<option value="' + esc(p.id) + '"' + (p.id === selectedId ? ' selected' : '') + '>' +
+          esc(p.name) + '</option>';
+      }).join('');
+      select.addEventListener('change', function () {
+        selectedId = select.value;
+        var url = new URL(location.href);
+        url.searchParams.set('product', selectedId);
+        history.replaceState(null, '', url.pathname + url.search);
+        renderPay();
+      });
+    }
+
+    function fieldRow(label, value, key, copyable) {
+      var copyBtn = copyable
+        ? '<button class="btn btn-outline" type="button" data-copy="' + esc(value) + '">Copy</button>'
+        : '';
+      return '<div class="pay-field">' +
+        '<div><span>' + esc(label) + '</span><strong data-pay-value="' + esc(key) + '">' + esc(value) + '</strong></div>' +
+        copyBtn +
+      '</div>';
+    }
+
+    function renderPay() {
+      var p = byId[selectedId] || PRODUCTS[0];
+      var price = productPrice(p.id);
+      if (summary) {
+        summary.innerHTML =
+          '<p class="catalog-category">' + esc(p.tagline) + '</p>' +
+          '<h2>' + esc(p.name) + '</h2>' +
+          '<p>' + esc(p.summary) + '</p>';
+      }
+      if (priceEl) priceEl.textContent = price;
+
+      var upi = cfg.upi || {};
+      var bank = cfg.bank || {};
+      var upiPanel = $('[data-pay-panel="upi"]', root);
+      var bankPanel = $('[data-pay-panel="bank"]', root);
+
+      if (upiPanel) {
+        var qrSrc = assetUrl(upi.qrImage);
+        var qr = qrSrc
+          ? '<img class="pay-qr" src="' + esc(qrSrc) + '" alt="UPI QR code for ' + esc(upi.payeeName || 'WE EHS') + '" width="439" height="439">'
+          : '<div class="pay-qr-slot" data-qr-slot>QR code pending setup</div>';
+        upiPanel.innerHTML =
+          '<div class="pay-upi-grid">' +
+            '<div>' +
+              fieldRow('UPI ID', upi.id || 'UPI ID pending setup', 'upi-id', !!upi.id) +
+              fieldRow('Payee name', upi.payeeName || 'WE EHS', 'upi-name', false) +
+              '<p class="hint">Scan the QR code or pay the UPI ID for the amount shown, then share the UTR below so the service can be activated.</p>' +
+            '</div>' +
+            qr +
+          '</div>';
+      }
+
+      if (bankPanel) {
+        if (bankConfigured(bank)) {
+          bankPanel.innerHTML =
+            fieldRow('Account name', bank.accountName || '', 'account-name', !!bank.accountName) +
+            fieldRow('Account number', bank.accountNumber || '', 'account-number', true) +
+            fieldRow('IFSC code', bank.ifsc || '', 'ifsc', !!bank.ifsc) +
+            fieldRow('Bank name', bank.bankName || '', 'bank-name', !!bank.bankName) +
+            fieldRow('Branch', bank.branch || '', 'branch', !!bank.branch);
+        } else {
+          bankPanel.innerHTML =
+            '<div class="pay-bank-note" data-bank-invoice>' +
+              '<p>Bank transfer (NEFT / IMPS / RTGS) details are provided on your formal tax invoice. Email <a href="mailto:info@weehs.org">info@weehs.org</a> or call <a href="tel:+917793966625">+91 77939 66625</a> to request an invoice.</p>' +
+            '</div>';
+        }
+      }
+
+      var utrProduct = $('[data-utr-product]', root);
+      if (utrProduct) utrProduct.value = p.name;
+    }
+
+    $$('[data-pay-method]', root).forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        method = tab.getAttribute('data-pay-method');
+        $$('[data-pay-method]', root).forEach(function (t) {
+          var on = t.getAttribute('data-pay-method') === method;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        $$('[data-pay-panel]', root).forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-pay-panel') !== method;
+        });
+      });
+    });
+
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy]');
+      if (btn) copyValue(btn.getAttribute('data-copy'), btn);
+    });
+
+    var utrForm = $('[data-utr-form]', root);
+    if (utrForm) {
+      utrForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = collect(utrForm);
+        var status = $('[data-utr-status]', utrForm);
+        if (!data) {
+          if (status) { status.textContent = 'Please correct the highlighted fields.'; status.className = 'form-status is-error'; }
+          return;
+        }
+        var p = byId[selectedId] || PRODUCTS[0];
+        var subject = 'Payment reference — ' + p.name;
+        var body = [
+          'Organisation: ' + data.organisation,
+          'Contact: ' + data.name,
+          'Email: ' + data.email,
+          'Phone: ' + (data.phone || ''),
+          'Platform: ' + p.name,
+          'Amount: ' + productPrice(p.id),
+          'UTR / transaction reference: ' + data.utr,
+          data.notes ? 'Notes: ' + data.notes : ''
+        ].filter(Boolean).join('\n');
+        record('enquiry', {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          organisation: data.organisation,
+          product: p.id,
+          message: 'Payment reference ' + data.utr + (data.notes ? ' — ' + data.notes : '')
+        });
+        window.location.href = 'mailto:' + CONFIG.salesEmail +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        if (status) {
+          status.textContent = 'Your email app should open with the payment reference. You can also call ' + CONFIG.salesPhone + '.';
+          status.className = 'form-status is-ok';
+        }
+      });
+    }
+
+    renderPay();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initStatics();
     initProducts();
     initCarousel();
     initStrip();
     initPageEnquiryForm();
+    initPayPage();
     initGlobalClicks();
     loadSession();
   });

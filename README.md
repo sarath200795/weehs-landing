@@ -189,9 +189,9 @@ screens: [
 ]
 ```
 
-The hero carousel, the rolling strip and the mini-carousel in the trial modal all read from
-that list, so nothing else changes. Use screenshots with demo data only — no real worker names,
-no customer organisation names.
+The hero carousel, the product switcher tabs, the rolling strip, the product-card preview and
+the mini-carousel in the trial modal all read from that list, so nothing else changes. Use
+screenshots with demo data only — no real worker names, no customer organisation names.
 
 The PNGs are 300–580 KB each; run them through an image optimiser before deploying.
 
