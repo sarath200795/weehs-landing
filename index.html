@@ -31,7 +31,6 @@
     <div class="utility-links">
       <a href="mailto:info@weehs.org" data-sales-email>info@weehs.org</a>
       <a href="tel:+917793966625" data-sales-phone>+91 77939 66625</a>
-      <button class="utility-signin" type="button" data-open-signin>Client Sign In</button>
     </div>
   </div>
 </div>
@@ -51,11 +50,10 @@
       <a href="#products">Platforms</a>
       <a href="#how-we-work">How We Work</a>
       <a href="#enquiry">Contact</a>
-      <button class="nav-signin-mobile" type="button" data-open-signin>Client Sign In</button>
+      <a href="/pay/">Payment</a>
     </nav>
 
     <div class="header-actions">
-      <button class="btn btn-outline" type="button" data-open-trial="ohs-suite">Free Trial</button>
       <a class="btn btn-primary" href="#enquiry">Request Consultation</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -81,8 +79,8 @@
           <a class="btn btn-outline-light btn-lg" href="#products">Explore Platforms</a>
         </div>
         <p class="hero-meta">
-          Prefer to evaluate first?
-          <button class="linkish linkish-light" type="button" data-open-trial="ohs-suite">Start a <span data-trial-days>14</span>-day trial</button>
+          Ready to proceed?
+          <a class="linkish linkish-light" href="/pay/">View payment details</a>
         </p>
       </div>
 
@@ -157,13 +155,13 @@
         <p class="kicker">Our digital EHS platforms</p>
         <h2>Proprietary software that supports the same service programmes</h2>
         <p class="section-sub">
-          Each platform runs on its own login. Every module is also available inside the OHS Suite.
-          Start a trial, request a consultation, or open the live application.
+          Select a platform to inspect its screens, review the deliverables, enquire, or proceed to payment.
+          Every module is also available inside the OHS Suite.
         </p>
       </header>
 
-      <div class="product-grid" data-product-grid>
-        <noscript><p class="notice">This page needs JavaScript for trials and enquiry forms. Email <a href="mailto:info@weehs.org">info@weehs.org</a> and we will set you up manually.</p></noscript>
+      <div class="catalog" data-product-catalog>
+        <noscript><p class="notice">This page needs JavaScript for the product catalogue and enquiry forms. Email <a href="mailto:info@weehs.org">info@weehs.org</a> and we will set you up manually.</p></noscript>
       </div>
     </div>
   </section>
@@ -174,29 +172,28 @@
       <header class="section-head">
         <p class="kicker">How we engage</p>
         <h2>A clear path from first conversation to a working programme</h2>
-        <p class="section-sub">Passwords are set on the platform itself. This site routes you to sign-in, join, or register, or to a consultation if you prefer to talk first.</p>
+        <p class="section-sub">Start with a consultation, confirm the platform and commercial terms, then complete payment so the workspace can be activated.</p>
       </header>
       <ol class="engage-list">
         <li>
           <p class="engage-step">Step 1</p>
           <h3>Site &amp; requirement consultation</h3>
-          <p>Tell us about your sites, the programmes you need to control, and whether you want a walkthrough, a trial, or both. Existing users are sent to the relevant platform sign-in.</p>
+          <p>Tell us about your sites, the programmes you need to control, and whether you want a walkthrough, a proposal, or both.</p>
         </li>
         <li>
           <p class="engage-step">Step 2</p>
-          <h3>Tailored deployment &amp; <span data-trial-days>14</span>-day evaluation</h3>
-          <p>New organisations share their details, then register the workspace. Load assets, isolation points or permit types, or start from sample data. Full feature access for the evaluation period.</p>
+          <h3>Platform selection &amp; payment</h3>
+          <p>Choose the platform that matches the programme, enquire if you need clarification, then pay by UPI or bank transfer using the details on the payment page.</p>
         </li>
         <li>
           <p class="engage-step">Step 3</p>
-          <h3>Ongoing support &amp; feature alignment</h3>
-          <p>When a trial session ends we ask what the platform should do that it does not do yet. Feature requests go to the product team, and you hear back with a decision.</p>
+          <h3>Activation &amp; ongoing support</h3>
+          <p>Share the UTR or transaction reference with WE EHS. We confirm receipt and activate the service, then remain available for support and feature alignment.</p>
         </li>
       </ol>
       <div class="steps-cta">
         <a class="btn btn-primary btn-lg" href="#enquiry">Request a Consultation</a>
-        <button class="btn btn-outline btn-lg" type="button" data-open-trial="ohs-suite">Start with the OHS Suite</button>
-        <button class="btn btn-ghost btn-lg" type="button" data-open-signin>I already have an account</button>
+        <a class="btn btn-outline btn-lg" href="/pay/">Proceed to payment</a>
       </div>
     </div>
   </section>
@@ -227,7 +224,7 @@
         </article>
         <article class="why-card">
           <h3>Data ownership</h3>
-          <p>Export any register or report to Excel or PDF, including at the end of a trial.</p>
+          <p>Export any register or report to Excel or PDF for your own records and audits.</p>
         </article>
         <article class="why-card">
           <h3>Responsive support</h3>
@@ -328,6 +325,7 @@
         <li><a href="mailto:info@weehs.org">info@weehs.org</a></li>
         <li><a href="tel:+917793966625">+91 77939 66625</a></li>
         <li><a href="#enquiry">Request a consultation</a></li>
+        <li><a href="/pay/">Payment</a></li>
         <li><a href="#how-we-work">How we work</a></li>
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms of Use</a></li>
@@ -340,21 +338,6 @@
   </div>
 </footer>
 
-<div class="session-bar" data-session-bar hidden>
-  <div class="wrap session-inner">
-    <span class="session-dot" aria-hidden="true"></span>
-    <p class="session-text">
-      Trial active — <strong data-session-product>Product</strong> ·
-      <span data-session-org>Organisation</span> ·
-      <span data-session-days>14</span> days left
-    </p>
-    <div class="session-actions">
-      <button class="btn btn-ghost-light" type="button" data-session-open>Open workspace</button>
-      <button class="btn btn-light" type="button" data-session-logout>Log out &amp; give feedback</button>
-    </div>
-  </div>
-</div>
-
 <div class="modal" data-modal hidden>
   <div class="modal-backdrop" data-modal-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -366,6 +349,7 @@
 </div>
 
 <script src="assets/js/products.js"></script>
+<script src="assets/js/payment-config.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
