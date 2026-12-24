@@ -258,9 +258,10 @@
           tab.setAttribute('aria-selected', String(on));
         });
       }
-      captionEl.textContent = shot.caption;
-      urlEl.textContent = appHost(shot.product);
-      $('.shots-frame').style.setProperty('--shot-accent', shot.product.color);
+      if (captionEl) captionEl.textContent = shot.caption;
+      if (urlEl) urlEl.textContent = appHost(shot.product);
+      var frameEl = $('.shots-frame');
+      if (frameEl) frameEl.style.setProperty('--shot-accent', shot.product.color);
     }
 
     function tick() { if (!paused) show(index + 1); }
@@ -271,8 +272,10 @@
       }
     }
 
-    $('[data-shot-next]').addEventListener('click', function () { show(index + 1); restart(); });
-    $('[data-shot-prev]').addEventListener('click', function () { show(index - 1); restart(); });
+    var nextBtn = $('[data-shot-next]');
+    var prevBtn = $('[data-shot-prev]');
+    if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1); restart(); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1); restart(); });
     if (dotsBox) {
       dotsBox.addEventListener('click', function (e) {
         var b = e.target.closest('.shot-dot');
@@ -359,7 +362,7 @@
     }
 
     $$('[data-product-options]').forEach(function (sel) {
-      sel.innerHTML = '<option value="">Select a product…</option>' + productOptionsHtml(null);
+      sel.innerHTML = '<option value="">Select a platform…</option>' + productOptionsHtml(null);
     });
   }
 
@@ -836,7 +839,7 @@
         return;
       }
 
-      var navLink = e.target.closest('.site-nav a');
+      var navLink = e.target.closest('.site-nav a, .site-nav button');
       if (navLink) document.body.classList.remove('nav-open');
     });
 
@@ -852,8 +855,8 @@
   function initStatics() {
     $$('[data-trial-days]').forEach(function (n) { n.textContent = CONFIG.trialDays; });
     var y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
-    var em = $('[data-sales-email]'); if (em) { em.textContent = CONFIG.salesEmail; em.href = 'mailto:' + CONFIG.salesEmail; }
-    var ph = $('[data-sales-phone]'); if (ph) { ph.textContent = CONFIG.salesPhone; ph.href = 'tel:' + CONFIG.salesPhone.replace(/\s/g, ''); }
+    $$('[data-sales-email]').forEach(function (em) { em.textContent = CONFIG.salesEmail; em.href = 'mailto:' + CONFIG.salesEmail; });
+    $$('[data-sales-phone]').forEach(function (ph) { ph.textContent = CONFIG.salesPhone; ph.href = 'tel:' + CONFIG.salesPhone.replace(/\s/g, ''); });
   }
 
   // Console helper for whoever is collecting leads before a backend exists.
