@@ -211,6 +211,7 @@
     var stage = $('[data-shot-stage]');
     if (!stage || !allShots.length) return;
     var dotsBox = $('[data-shot-dots]');
+    var tabsBox = $('[data-shot-tabs]');
     var captionEl = $('[data-shot-caption]');
     var urlEl = $('[data-shot-url]');
     var index = 0, timer = null, paused = false;
@@ -220,22 +221,43 @@
         '" alt="' + esc(s.caption) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">';
     }).join('');
 
-    dotsBox.innerHTML = allShots.map(function (s, i) {
-      return '<button type="button" role="tab" class="shot-dot' + (i === 0 ? ' is-active' : '') +
-        '" data-i="' + i + '" aria-selected="' + (i === 0) + '" aria-label="' + esc(s.caption) + '"></button>';
-    }).join('');
+    if (tabsBox) {
+      tabsBox.innerHTML = PRODUCTS.map(function (p, i) {
+        return '<button type="button" role="tab" class="shot-tab' + (i === 0 ? ' is-active' : '') +
+          '" data-product="' + esc(p.id) + '" aria-selected="' + (i === 0) + '">' + esc(p.name) + '</button>';
+      }).join('');
+    }
 
     var imgs = $$('.shot', stage);
-    var dots = $$('.shot-dot', dotsBox);
+
+    function firstIndexFor(productId) {
+      for (var n = 0; n < allShots.length; n++) {
+        if (allShots[n].product.id === productId) return n;
+      }
+      return 0;
+    }
+
+    function renderDots(productId) {
+      if (!dotsBox) return;
+      dotsBox.innerHTML = allShots.map(function (s, i) {
+        if (s.product.id !== productId) return '';
+        return '<button type="button" role="tab" class="shot-dot' + (i === index ? ' is-active' : '') +
+          '" data-i="' + i + '" aria-selected="' + (i === index) + '" aria-label="' + esc(s.caption) + '"></button>';
+      }).join('');
+    }
 
     function show(i) {
       index = (i + allShots.length) % allShots.length;
       imgs.forEach(function (img, n) { img.classList.toggle('is-active', n === index); });
-      dots.forEach(function (d, n) {
-        d.classList.toggle('is-active', n === index);
-        d.setAttribute('aria-selected', String(n === index));
-      });
       var shot = allShots[index];
+      renderDots(shot.product.id);
+      if (tabsBox) {
+        $$('.shot-tab', tabsBox).forEach(function (tab) {
+          var on = tab.getAttribute('data-product') === shot.product.id;
+          tab.classList.toggle('is-active', on);
+          tab.setAttribute('aria-selected', String(on));
+        });
+      }
       captionEl.textContent = shot.caption;
       urlEl.textContent = appHost(shot.product);
       $('.shots-frame').style.setProperty('--shot-accent', shot.product.color);
@@ -251,10 +273,18 @@
 
     $('[data-shot-next]').addEventListener('click', function () { show(index + 1); restart(); });
     $('[data-shot-prev]').addEventListener('click', function () { show(index - 1); restart(); });
-    dotsBox.addEventListener('click', function (e) {
-      var b = e.target.closest('.shot-dot');
-      if (b) { show(+b.dataset.i); restart(); }
-    });
+    if (dotsBox) {
+      dotsBox.addEventListener('click', function (e) {
+        var b = e.target.closest('.shot-dot');
+        if (b) { show(+b.dataset.i); restart(); }
+      });
+    }
+    if (tabsBox) {
+      tabsBox.addEventListener('click', function (e) {
+        var tab = e.target.closest('.shot-tab');
+        if (tab) { show(firstIndexFor(tab.getAttribute('data-product'))); restart(); }
+      });
+    }
 
     var frame = $('.shots');
     frame.addEventListener('mouseenter', function () { paused = true; });
@@ -295,6 +325,12 @@
       return '' +
         '<article class="product-card' + (p.featured ? ' is-featured' : '') + '" style="--accent:' + esc(p.color) + '">' +
           (p.featured ? '<span class="ribbon">All modules</span>' : '') +
+          (p.screens[0]
+            ? '<button class="product-shot" type="button" data-open-trial="' + esc(p.id) + '" aria-label="Preview ' + esc(p.name) + '">' +
+                '<img src="' + esc(p.screens[0].src) + '" alt="' + esc(p.screens[0].caption) + '" loading="lazy" decoding="async">' +
+              '</button>'
+            : '') +
+          '<div class="product-body">' +
           '<div class="product-head">' +
             productMarkHtml(p) +
             '<div><h3>' + esc(p.name) + '</h3><p class="product-tagline">' + esc(p.tagline) + '</p></div>' +
@@ -311,6 +347,7 @@
           '<a class="product-peek" href="' + esc(appLink(p, 'login')) + '" target="_blank" rel="noopener">' +
             'Open the live app &#8599; <span class="product-host">' + esc(appHost(p)) + '</span>' +
           '</a>' +
+          '</div>' +
         '</article>';
     }).join(''));
 
