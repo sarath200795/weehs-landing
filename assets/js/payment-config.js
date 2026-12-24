@@ -1,10 +1,11 @@
 /* WE EHS payment configuration
    ---------------------------------------------------------------------------
-   Fill this file when the commercial amounts and settlement details are ready.
-   Do not invent prices, UPI IDs, or bank account numbers.
+   Monthly INR prices below are confirmed. UPI and bank settlement details
+   remain placeholders until they are supplied. Do not invent UPI IDs or
+   bank account numbers.
 
    products[slug].priceLabel  shown on the catalogue and /pay
-   products[slug].amount      optional numeric amount in INR; leave null until confirmed
+   products[slug].amount      monthly amount in INR
    upi.id                     UPI VPA, e.g. name@bank
    upi.qrImage                path to a QR image, e.g. 'assets/img/upi-qr.png'
    bank.*                     NEFT / IMPS / RTGS settlement details
@@ -16,28 +17,28 @@ window.PAYMENT_CONFIG = {
   currency: 'INR',
   products: {
     'fire-marshal': {
-      priceLabel: 'Price to be confirmed',
-      amount: null
+      priceLabel: '₹5,000 / month',
+      amount: 5000
     },
     'hecp': {
-      priceLabel: 'Price to be confirmed',
-      amount: null
+      priceLabel: '₹5,000 / month',
+      amount: 5000
     },
     'permit-to-work': {
-      priceLabel: 'Price to be confirmed',
-      amount: null
+      priceLabel: '₹5,000 / month',
+      amount: 5000
     },
     'iso-45001-auditor': {
-      priceLabel: 'Price to be confirmed',
-      amount: null
+      priceLabel: '₹5,000 / month',
+      amount: 5000
     },
     'hira': {
-      priceLabel: 'Price to be confirmed',
-      amount: null
+      priceLabel: '₹5,000 / month',
+      amount: 5000
     },
     'ohs-suite': {
-      priceLabel: 'Price to be confirmed',
-      amount: null
+      priceLabel: '₹25,000 / month',
+      amount: 25000
     }
   },
   upi: {

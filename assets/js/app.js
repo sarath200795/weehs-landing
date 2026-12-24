@@ -325,7 +325,7 @@
 
   function productPrice(id) {
     var item = (paymentConfig().products || {})[id] || {};
-    return item.priceLabel || 'Price to be confirmed';
+    return item.priceLabel || 'Price on request';
   }
 
   function payHref(id) {
@@ -404,7 +404,7 @@
         '<aside class="buy-box">' +
           '<p class="buy-box-kicker">Commercial terms</p>' +
           '<p class="buy-box-price" data-product-price>' + esc(price) + '</p>' +
-          '<p class="buy-box-note">Fixed price for this platform. The amount is confirmed before payment details are published.</p>' +
+          '<p class="buy-box-note">Monthly subscription for this platform.</p>' +
           '<button class="btn btn-primary btn-lg btn-block" type="button" data-open-enquiry="' + esc(p.id) + '">Enquire</button>' +
           '<a class="buy-box-pay" href="' + esc(payHref(p.id)) + '">Proceed to payment</a>' +
         '</aside>';
