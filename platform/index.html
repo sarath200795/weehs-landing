@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform console — WE EHS</title>
+<meta name="description" content="Operator console for WE EHS suite module access, organizations, and own-database requests.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1F38">
+<link rel="icon" href="../assets/img/wehs-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/wehs-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/platform.css">
+</head>
+<body class="platform-body">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="platform-boot" data-boot>
+  <p>Checking operator access…</p>
+</div>
+
+<section class="platform-login" data-login hidden>
+  <div class="platform-login-card">
+    <a class="brand platform-login-brand" href="/" aria-label="WE EHS home">
+      <img class="brand-mark" src="../assets/img/wehs-logo.svg" alt="" width="40" height="40" decoding="async">
+      <span class="brand-text">
+        <strong>WE EHS</strong>
+        <em>Platform console</em>
+      </span>
+    </a>
+    <h1>Operator sign-in</h1>
+    <p class="platform-login-lead">Operator access only. Not the customer sign-in.</p>
+
+    <p class="platform-alert" data-login-error hidden role="alert"></p>
+
+    <form class="form" data-login-form novalidate>
+      <div class="field">
+        <label for="op-email">Email</label>
+        <input id="op-email" name="email" type="email" autocomplete="username" required placeholder="operator@example.com">
+      </div>
+      <div class="field">
+        <label for="op-password">Password</label>
+        <input id="op-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" data-login-submit>Sign in</button>
+    </form>
+
+    <form class="form" data-mfa-form hidden novalidate>
+      <p class="platform-mfa-hint">Enter the 6-digit code from your authenticator app.</p>
+      <div class="field">
+        <label for="op-code">6-digit code</label>
+        <input id="op-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required placeholder="123456">
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" data-mfa-submit>Verify</button>
+      <button class="btn btn-ghost btn-block" type="button" data-mfa-cancel>Use a different account</button>
+    </form>
+
+    <p class="platform-login-foot">
+      Looking for your organisation’s OHS app? Ask your administrator for the link.
+      The suite console remains at <a href="https://suite.weehs.org/platform">suite.weehs.org/platform</a>.
+    </p>
+  </div>
+</section>
+
+<div class="platform-app" data-app hidden>
+  <header class="platform-header">
+    <div class="wrap platform-header-inner">
+      <a class="brand" href="/" aria-label="WE EHS home">
+        <img class="brand-mark" src="../assets/img/wehs-logo.svg" alt="" width="40" height="40" decoding="async">
+        <span class="brand-text">
+          <strong>Platform console</strong>
+          <em>Operator — all organizations</em>
+        </span>
+      </a>
+      <div class="platform-header-actions">
+        <span class="platform-operator" data-operator-email></span>
+        <a class="btn btn-outline" href="https://suite.weehs.org/platform">Suite console</a>
+        <button class="btn btn-primary" type="button" data-sign-out>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="platform-tabs-bar">
+    <div class="wrap">
+      <nav class="platform-tabs" aria-label="Platform console">
+        <button class="platform-tab is-active" type="button" data-tab="modules" aria-selected="true">Module access</button>
+        <button class="platform-tab" type="button" data-tab="orgs" aria-selected="false">Organizations</button>
+        <button class="platform-tab" type="button" data-tab="provisioning" aria-selected="false">Provisioning</button>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" class="wrap platform-main" tabindex="-1">
+    <p class="platform-banner" data-banner hidden role="status"></p>
+
+    <section class="platform-panel" data-panel="modules">
+      <header class="platform-panel-head">
+        <div>
+          <p class="kicker">Module access</p>
+          <h1>Which modules each organization can use</h1>
+          <p class="muted">Pick an organization, apply a commercial preset or set modules one by one, then save. Nothing changes until you save.</p>
+        </div>
+      </header>
+
+      <div class="platform-split">
+        <aside class="card platform-org-picker">
+          <div class="field">
+            <label for="org-filter">Find an organization</label>
+            <input id="org-filter" type="search" data-org-filter placeholder="Name or ID" autocomplete="off">
+          </div>
+          <p class="platform-count" data-org-count>Loading…</p>
+          <ul class="platform-org-list" data-org-list></ul>
+        </aside>
+
+        <div class="card platform-editor" data-editor>
+          <div class="platform-empty" data-editor-empty>
+            <h2>Choose an organization</h2>
+            <p>Select one on the left to see its modules, plan, and payment status.</p>
+          </div>
+
+          <div data-editor-body hidden>
+            <div class="platform-editor-head">
+              <div>
+                <h2 data-selected-name></h2>
+                <p class="muted" data-selected-meta></p>
+              </div>
+              <div class="platform-editor-actions">
+                <button class="btn btn-outline" type="button" data-enable-all>Enable all</button>
+                <button class="btn btn-outline" type="button" data-disable-all>Disable all</button>
+                <button class="btn btn-ghost" type="button" data-discard hidden>Discard</button>
+                <button class="btn btn-primary" type="button" data-save disabled>Saved</button>
+              </div>
+            </div>
+
+            <p class="platform-unsaved" data-unsaved hidden>Unsaved. Nothing changes for this organization until you save.</p>
+            <p class="platform-alert" data-save-error hidden role="alert"></p>
+
+            <section class="platform-block">
+              <h3>Commercial presets</h3>
+              <p class="muted">Apply a paid product, then adjust modules if the contract differs.</p>
+              <div class="platform-presets" data-presets></div>
+            </section>
+
+            <section class="platform-block">
+              <h3>Post-payment and plan</h3>
+              <p class="muted">Record the subscription after payment. Empty fields are left off the saved record until they are filled in.</p>
+              <div class="platform-billing grid-2">
+                <div class="field">
+                  <label for="bill-plan">Plan</label>
+                  <select id="bill-plan" data-bill="plan">
+                    <option value="">Not set</option>
+                    <option value="individual">Individual</option>
+                    <option value="suite">Suite</option>
+                    <option value="trial">Trial</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bill-status">Billing status</label>
+                  <select id="bill-status" data-bill="billingStatus">
+                    <option value="">Not set</option>
+                    <option value="active">Active</option>
+                    <option value="pending_payment">Pending payment</option>
+                    <option value="trial">Trial</option>
+                    <option value="suspended">Suspended</option>
+                    <option value="expired">Expired</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bill-ref">Payment reference</label>
+                  <input id="bill-ref" data-bill="paymentRef" type="text" maxlength="120" placeholder="UPI UTR or invoice number" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="bill-until">Valid until</label>
+                  <input id="bill-until" data-bill="validUntil" type="date">
+                </div>
+                <div class="field platform-billing-notes">
+                  <label for="bill-notes">Billing notes</label>
+                  <textarea id="bill-notes" data-bill="billingNotes" maxlength="500" rows="3" placeholder="Short notes for this subscription"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="platform-block">
+              <h3>Modules</h3>
+              <ul class="platform-modules" data-module-list></ul>
+            </section>
+
+            <section class="platform-block">
+              <h3>Add-ons</h3>
+              <p class="muted">Off unless switched on.</p>
+              <ul class="platform-modules" data-addon-list></ul>
+            </section>
+
+            <div class="platform-restore">
+              <p class="muted">An organization with no record gets the full product — every module on, every add-on off. Restore default deletes its record so later modules stay on.</p>
+              <button class="btn btn-outline" type="button" data-restore disabled>Restore default</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-panel" data-panel="orgs" hidden>
+      <header class="platform-panel-head">
+        <div>
+          <p class="kicker">Organizations</p>
+          <h1>Customer directory</h1>
+          <p class="muted">Name, status, activity, and the admins who run each organization.</p>
+        </div>
+        <button class="btn btn-outline" type="button" data-orgs-reload>Reload</button>
+      </header>
+      <div class="card platform-filters">
+        <div class="field">
+          <label for="dir-name">Organization name</label>
+          <input id="dir-name" type="search" data-dir-name placeholder="Filter by name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dir-email">Admin email</label>
+          <input id="dir-email" type="search" data-dir-email placeholder="Filter by admin email" autocomplete="off">
+        </div>
+      </div>
+      <p class="platform-count" data-dir-count></p>
+      <p class="platform-alert" data-dir-error hidden role="alert"></p>
+      <div class="platform-dir" data-dir-list></div>
+    </section>
+
+    <section class="platform-panel" data-panel="provisioning" hidden>
+      <header class="platform-panel-head">
+        <div>
+          <p class="kicker">Provisioning</p>
+          <h1>Own-database requests</h1>
+          <p class="muted">Pending and submitted requests for a dedicated environment. Filing a request does not create a WE EHS organization.</p>
+        </div>
+        <button class="btn btn-outline" type="button" data-prov-reload>Reload</button>
+      </header>
+      <p class="platform-alert" data-prov-error hidden role="alert"></p>
+      <div class="card platform-table-wrap" data-prov-list></div>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="../assets/js/platform.js"></script>
+</body>
+</html>

@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /access
 Disallow: /access.html
+Disallow: /platform
+Disallow: /platform/
 
 Sitemap: https://weehs.org/sitemap.xml
