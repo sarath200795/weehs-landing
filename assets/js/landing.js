@@ -116,7 +116,10 @@
       { src: 'assets/screens/audit-capa.png', caption: 'ISO 45001 Auditor — CAPA tracker' }
     ],
     'hira': [
-      { src: 'assets/screens/hira-register.png', caption: 'HIRA workspace preview' }
+      { src: 'assets/screens/hira-dashboard.png', caption: 'HIRA — Dashboard' },
+      { src: 'assets/screens/hira-assessment.png', caption: 'HIRA — Risk Assessment' },
+      { src: 'assets/screens/hira-action-tracker.png', caption: 'HIRA — Action Tracker' },
+      { src: 'assets/screens/hira-pdf-export.png', caption: 'HIRA — PDF Export' }
     ],
     'ohs-suite': [
       { src: 'assets/screens/fire-marshal-dashboard.png', caption: 'OHS Suite — Fire Marshal module' },
@@ -149,11 +152,9 @@
       btn.addEventListener('click', function () { show(Number(btn.getAttribute('data-thumb'))); });
     });
     if (note) {
-      note.textContent = id === 'hira'
-        ? 'HIRA workspace preview. This is the live HIRA registration screen until an in-app capture is published.'
-        : id === 'ohs-suite'
-          ? 'Complete OHS Suite unifies the live module screens under one organisation and site hierarchy.'
-          : '';
+      note.textContent = id === 'ohs-suite'
+        ? 'Complete OHS Suite unifies the live module screens under one organisation and site hierarchy.'
+        : '';
     }
     if (shots[0]) show(0);
   }
