@@ -12,9 +12,7 @@ firebase.json, .firebaserc Firebase Hosting config
 robots.txt, sitemap.xml    for weehs.org
 assets/css/landing.css     landing page styling
 assets/css/styles.css      payment, legal, platform and access pages
-assets/js/landing.js       landing navigation, theme, tabs and enquiry
-assets/js/hero-3d.js       Three.js hero scene
-assets/vendor/three.module.js  vendored Three.js for GitHub Pages
+assets/js/landing.js       landing slider, menu, screenshot tabs, lightbox and enquiry
 assets/js/products.js      product catalogue — the single source of truth
 assets/js/app.js           payment page, legal pages, trial and enquiry helpers
 assets/css/access.css      styling for access.html only

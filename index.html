@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,483 +13,395 @@
 <meta property="og:description" content="Practitioner-led EHS services supported by six live platforms: Fire Marshal, HECP LOTO, Online Permit to Work, ISO 45001 Auditor, HIRA and the OHS Suite.">
 <meta property="og:image" content="https://weehs.org/assets/screens/fire-marshal-dashboard.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FD4E25">
-<link rel="icon" href="assets/img/weehs-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/weehs-mark.svg">
+<meta name="theme-color" content="#f6e3bb">
+<link rel="icon" href="assets/img/wehs-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/wehs-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/landing.css">
-<script>
-  (function () {
-    try {
-      if (localStorage.getItem('weehs_theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    } catch (e) {}
-  })();
-</script>
 </head>
 <body>
+<div class="orb orb-white" aria-hidden="true"></div>
+<div class="orb orb-amber" aria-hidden="true"></div>
+<div class="orb orb-teal" aria-hidden="true"></div>
 
-<a class="skip-link" href="#pricing">Skip to pricing</a>
+<a class="skip-link" href="#products">Skip to products</a>
 
 <header class="nav" id="top">
   <div class="nav-inner">
     <a class="brand" href="#top" aria-label="WE EHS home">
-      <img src="assets/img/weehs-mark.svg" alt="" width="32" height="32">
-      <span>WE EHS</span>
+      <img src="assets/img/wehs-logo.svg" alt="" width="40" height="40">
+      <strong>WE EHS</strong>
     </a>
-    <nav class="nav-links" id="site-nav" aria-label="Primary">
-      <a href="#products">Products</a>
-      <a href="#suite">Suite</a>
-      <a href="#services">Services</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#enquiry">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-        </svg>
-      </button>
-      <a class="btn btn-orange btn-nav" href="#enquiry">Enquire</a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="nav-pills">
+      <a class="nav-pill" href="#products">Products</a>
+      <a class="nav-pill" href="#suite">Suite</a>
+      <a class="nav-pill" href="#services">Services</a>
+      <a class="nav-pill" href="#pricing">Pricing</a>
+      <a class="btn btn-primary btn-nav" href="#enquiry">Enquire <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
     </div>
   </div>
 </header>
 
-<main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 id="hero-title">Inspect, control, and keep every site audit-ready.</h1>
-      <p class="hero-sub">Practitioner-led EHS software and safety audit services for industrial sites. Fire equipment, hazardous energy, permits, ISO 45001 and risk assessment in one practice.</p>
-      <div class="hero-cta">
-        <a class="btn btn-orange btn-lg" href="#enquiry">Enquire</a>
-        <a class="btn btn-ghost btn-lg" href="#pricing">View Pricing</a>
-      </div>
-      <p class="hero-note">Ready to subscribe? <a href="/pay/">Open payment details →</a></p>
+<div class="menu-overlay" id="site-menu" data-menu hidden>
+  <button class="icon-btn menu-close" type="button" data-menu-close aria-label="Close menu">×</button>
+  <div class="menu-grid">
+    <div>
+      <p class="menu-kicker">// WE EHS · Products</p>
+      <h2>Digital<br>solutions</h2>
+      <a href="#screens">Fire Marshal</a>
+      <a href="#screens">HECP LOTO</a>
+      <a href="#screens">Online Permit to Work</a>
+      <a href="#screens">ISO 45001 Auditor</a>
+      <a href="#screens">HIRA</a>
+      <a href="#suite">Complete OHS Suite</a>
     </div>
-    <div class="hero-stage">
-      <div class="hero-fallback" aria-hidden="true">
-        <svg viewBox="0 0 1100 460" fill="none">
-          <path d="M40 80 C 280 180, 420 230, 550 230 C 680 230, 820 180, 1060 80" stroke="#FD4E25" stroke-width="1.4"/>
-          <path d="M40 140 C 280 200, 420 230, 550 230 C 680 230, 820 200, 1060 140" stroke="#FD4E25" stroke-width="1.4"/>
-          <path d="M40 200 C 280 220, 420 230, 550 230 C 680 230, 820 220, 1060 200" stroke="#FD4E25" stroke-width="1.4"/>
-          <path d="M40 260 C 280 240, 420 230, 550 230 C 680 230, 820 240, 1060 260" stroke="#FD4E25" stroke-width="1.4"/>
-          <path d="M40 320 C 280 260, 420 230, 550 230 C 680 230, 820 260, 1060 320" stroke="#FD4E25" stroke-width="1.4"/>
-          <path d="M40 380 C 280 280, 420 230, 550 230 C 680 230, 820 280, 1060 380" stroke="#FD4E25" stroke-width="1.4"/>
-          <rect x="498" y="178" width="104" height="104" rx="26" fill="#FD4E25"/>
-          <path d="M550 198 L586 218 L550 238 L514 218 Z" fill="#fff"/>
-          <path d="M514 218 L550 238 L550 270 L514 250 Z" fill="#FFE4DC"/>
-          <path d="M586 218 L550 238 L550 270 L586 250 Z" fill="#FFD0C4"/>
-          <rect x="168" y="96" width="64" height="64" rx="16" fill="#E23B2F"/>
-          <rect x="214" y="300" width="64" height="64" rx="16" fill="#1D1B17"/>
-          <rect x="118" y="214" width="64" height="64" rx="16" fill="#F97316"/>
-          <rect x="868" y="96" width="64" height="64" rx="16" fill="#2563EB"/>
-          <rect x="822" y="300" width="64" height="64" rx="16" fill="#111"/>
-          <rect x="918" y="214" width="64" height="64" rx="16" fill="#4338CA"/>
-        </svg>
+    <div>
+      <p class="menu-kicker">// WE EHS · Consulting</p>
+      <h2>Safety<br>services</h2>
+      <a href="#services">Fire safety equipment audits</a>
+      <a href="#services">Hazardous energy control</a>
+      <a href="#services">Permit-to-work governance</a>
+      <a href="#services">ISO 45001 internal audits</a>
+      <a href="#enquiry">Talk to WE EHS →</a>
+    </div>
+    <div>
+      <p class="menu-kicker">// WE EHS</p>
+      <h2>Contact</h2>
+      <a href="mailto:info@weehs.org">info@weehs.org</a>
+      <a href="tel:+917793966625">+91 77939 66625</a>
+      <a href="/pay/">Payment</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero" aria-roledescription="carousel" aria-label="WE EHS platforms">
+    <article class="hero-slide hero-grid is-active" data-slide>
+      <div class="slide-copy">
+        <div class="eyebrow"><span class="pill-tag">OHS Suite</span> Complete platform</div>
+        <h1>Every site record.<br><span class="accent">Finally,</span> one<br>operating system.</h1>
+        <p class="lede">Fire equipment, lockout, permits, audits and risk assessment sit under one organisation, one user list and one site hierarchy.</p>
+        <div class="chips">
+          <span class="chip"><b>5</b> core apps</span>
+          <span class="chip"><b>1</b> site hierarchy</span>
+          <span class="chip"><b>₹25,000</b> / month</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#enquiry">Enquire <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/pay/?product=ohs-suite">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <canvas id="hero-canvas" class="hero-canvas" aria-label="Interactive 3D WE EHS module scene"></canvas>
+      <div class="hero-visual">
+        <div class="mosaic liquid-glass">
+          <img src="assets/screens/fire-marshal-dashboard.png" alt="Fire Marshal dashboard">
+          <img src="assets/screens/permits-dashboard.png" alt="Permit to Work dashboard">
+          <img src="assets/screens/hecp-dashboard.png" alt="HECP LOTO dashboard">
+          <img src="assets/screens/audit-hub.png" alt="ISO 45001 Auditor hub">
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide hero-grid" data-slide>
+      <div class="slide-copy">
+        <div class="eyebrow"><span class="pill-tag">Fire Marshal</span> Fire equipment</div>
+        <h1>Every extinguisher<br>has a record.<br><span class="accent">Keep it current.</span></h1>
+        <p class="lede">Register equipment, run inspection rounds, print QR tags and keep refill and hydro-test dates ready for the next audit.</p>
+        <div class="chips">
+          <span class="chip"><b>QR</b> tracked assets</span>
+          <span class="chip"><b>Rounds</b> and defects</span>
+          <span class="chip"><b>₹5,000</b> / month</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#enquiry">Enquire <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/pay/?product=fire-marshal">View product <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="browser liquid-glass">
+          <div class="browser-bar"><i></i><i></i><i></i> fire-marshal.weehs.org</div>
+          <img src="assets/screens/fire-marshal-dashboard.png" alt="Fire Marshal fleet dashboard">
+        </div>
+        <div class="float-shot liquid-glass">
+          <img src="assets/screens/fire-marshal-qr.png" alt="Fire Marshal QR asset tags">
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide hero-grid" data-slide>
+      <div class="slide-copy">
+        <div class="eyebrow"><span class="pill-tag">Permit to Work</span> High-risk work</div>
+        <h1>High-risk work<br>needs a live<br><span class="accent">approval trail.</span></h1>
+        <p class="lede">Raise, review and close hot work, confined space, height and electrical permits with Engineering and Operations sign-off.</p>
+        <div class="chips">
+          <span class="chip"><b>Dual</b> team approval</span>
+          <span class="chip"><b>Live</b> permit status</span>
+          <span class="chip"><b>₹5,000</b> / month</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#enquiry">Enquire <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/pay/?product=permit-to-work">View product <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="browser liquid-glass">
+          <div class="browser-bar"><i></i><i></i><i></i> permits.weehs.org</div>
+          <img src="assets/screens/permits-dashboard.png" alt="Permit to Work overview">
+        </div>
+        <div class="float-shot liquid-glass">
+          <img src="assets/screens/permits-detail.png" alt="Permit to Work detail with scan QR">
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide hero-grid" data-slide>
+      <div class="slide-copy">
+        <div class="eyebrow"><span class="pill-tag">HECP LOTO</span> Hazardous energy</div>
+        <h1>Isolation stays<br>visible from the<br><span class="accent">shop floor up.</span></h1>
+        <p class="lede">Write lockout procedures, keep the isolation-point register and print energy tags that stay tied to the machine and the job.</p>
+        <div class="chips">
+          <span class="chip"><b>LOTO</b> procedures</span>
+          <span class="chip"><b>Energy</b> tags</span>
+          <span class="chip"><b>₹5,000</b> / month</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#enquiry">Enquire <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/pay/?product=hecp">View product <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="browser liquid-glass">
+          <div class="browser-bar"><i></i><i></i><i></i> hecp.weehs.org</div>
+          <img src="assets/screens/hecp-dashboard.png" alt="HECP LOTO operations overview">
+        </div>
+        <div class="float-shot liquid-glass">
+          <img src="assets/screens/hecp-procedure.png" alt="HECP LOTO posted lockout procedure">
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide hero-grid" data-slide>
+      <div class="slide-copy">
+        <div class="eyebrow"><span class="pill-tag">ISO 45001</span> Audits and CAPA</div>
+        <h1>Findings stay open<br>until the action<br><span class="accent">is verified.</span></h1>
+        <p class="lede">Plan internal audits, record clause-mapped findings and drive corrective actions through to verified closure.</p>
+        <div class="chips">
+          <span class="chip"><b>Clause</b> mapped findings</span>
+          <span class="chip"><b>CAPA</b> owners</span>
+          <span class="chip"><b>₹5,000</b> / month</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#enquiry">Enquire <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/pay/?product=iso-45001-auditor">View product <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="browser liquid-glass">
+          <div class="browser-bar"><i></i><i></i><i></i> audit.weehs.org</div>
+          <img src="assets/screens/audit-hub.png" alt="ISO 45001 Auditor hub">
+        </div>
+        <div class="float-shot liquid-glass">
+          <img src="assets/screens/audit-capa.png" alt="ISO 45001 CAPA tracker">
+        </div>
+      </div>
+    </article>
+
+    <div class="ghost-num" data-ghost aria-hidden="true">01</div>
+    <a class="explore" href="#products">Explore products ↓</a>
+    <div class="rail">
+      <div class="rail-bars">
+        <button class="rail-item is-active" type="button" data-rail><span class="rail-track"><span class="rail-fill"></span></span><span class="rail-label">01 Suite</span></button>
+        <button class="rail-item" type="button" data-rail><span class="rail-track"><span class="rail-fill"></span></span><span class="rail-label">02 Fire Marshal</span></button>
+        <button class="rail-item" type="button" data-rail><span class="rail-track"><span class="rail-fill"></span></span><span class="rail-label">03 Permits</span></button>
+        <button class="rail-item" type="button" data-rail><span class="rail-track"><span class="rail-fill"></span></span><span class="rail-label">04 HECP LOTO</span></button>
+        <button class="rail-item" type="button" data-rail><span class="rail-track"><span class="rail-fill"></span></span><span class="rail-label">05 ISO 45001</span></button>
+      </div>
+      <div class="rail-controls">
+        <button class="icon-btn" type="button" data-prev aria-label="Previous slide">‹</button>
+        <button class="icon-btn" type="button" data-pause aria-pressed="false" aria-label="Pause slideshow">❚❚</button>
+        <button class="icon-btn" type="button" data-next aria-label="Next slide">›</button>
+      </div>
     </div>
   </section>
 
   <section class="standards" aria-label="Compliance frameworks">
     <div class="wrap standards-row">
-      <span class="standard">ISO 45001</span>
-      <span class="standard">OSHA</span>
-      <span class="standard">NFPA</span>
-      <span class="standard">Factories Act</span>
-      <span class="standard">BIS / NBC</span>
-      <span class="standard">ISO 14001</span>
+      <span class="std-chip liquid-glass">ISO 45001</span>
+      <span class="std-chip liquid-glass">OSHA</span>
+      <span class="std-chip liquid-glass">NFPA</span>
+      <span class="std-chip liquid-glass">Factories Act</span>
+      <span class="std-chip liquid-glass">BIS / NBC</span>
+      <span class="std-chip liquid-glass">ISO 14001</span>
     </div>
   </section>
 
-  <section class="feature" id="products">
-    <div class="wrap feature-grid">
-      <div class="feature-copy">
-        <span class="eyebrow">Modules</span>
-        <h2>See the live status of every programme.</h2>
-        <p>Fire Marshal, Online Permit to Work and HECP LOTO keep inspection rounds, high-risk work and isolations visible to the people who have to act on site.</p>
-        <div class="checks">
-          <span>QR tracked</span>
-          <span>Audit trail</span>
-        </div>
-        <a class="play-link" href="#pricing"><i>▶</i> See how it works</a>
-      </div>
-      <div class="panel">
-        <div class="window tilt" data-tilt>
-          <div class="window-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="window-title">weehs.org / modules</span>
-          </div>
-          <div class="tabs" role="tablist" aria-label="Module preview">
-            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-module-tab data-module="fire-marshal">Fire Marshal</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-module-tab data-module="permit-to-work">Permit to Work</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-module-tab data-module="hecp">HECP LOTO</button>
-          </div>
-          <div class="window-body" data-module-panel data-module="fire-marshal">
-            <img src="assets/screens/fire-marshal-dashboard.png" alt="Fire Marshal fleet dashboard" width="800" height="500">
-          </div>
-          <div class="window-body" data-module-panel data-module="permit-to-work" hidden>
-            <img src="assets/screens/permits-dashboard.png" alt="Online Permit to Work overview" width="800" height="500">
-          </div>
-          <div class="window-body" data-module-panel data-module="hecp" hidden>
-            <img src="assets/screens/hecp-dashboard.png" alt="HECP LOTO operations overview" width="800" height="500">
-          </div>
-        </div>
-      </div>
+  <nav class="chapter" aria-label="On this page">
+    <div class="wrap liquid-glass chapter-inner">
+      <a href="#products">Products</a>
+      <a href="#screens">Real Screens</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#services">Consulting</a>
+      <a href="#enquiry">Enquire</a>
     </div>
-  </section>
+  </nav>
 
-  <section class="feature" id="audits">
-    <div class="wrap feature-grid reverse">
-      <div class="panel">
-        <div class="feed tilt" data-tilt>
-          <div class="feed-head">
-            <span>Safety audit &amp; CAPA</span>
-            <button class="switch is-on" type="button" data-feed-toggle aria-pressed="true" aria-label="Show closed actions"></button>
-          </div>
-          <div class="feed-row" data-feed-row data-open="true">
-            <span class="avatar" style="background:#E23B2F">FM</span>
-            <div><strong>Hydro-test overdue</strong><span>Fire Marshal · Plant A</span></div>
-            <span class="status">Pending</span>
-          </div>
-          <div class="feed-row" data-feed-row data-open="false">
-            <span class="avatar" style="background:#2563EB">IA</span>
-            <div><strong>Clause 9.2 finding</strong><span>ISO 45001 Auditor</span></div>
-            <span class="status">Closed</span>
-          </div>
-          <div class="feed-row" data-feed-row data-open="true">
-            <span class="avatar" style="background:#F97316">PT</span>
-            <div><strong>Hot work CAPA</strong><span>Permit to Work</span></div>
-            <span class="status">Requested</span>
-          </div>
-          <div class="feed-add"><span class="plus">+</span> Add finding</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="eyebrow">Audits</span>
-        <h2>Better findings at the right time.</h2>
-        <p>ISO 45001 Auditor and HIRA keep clause-mapped findings, owners and residual risk in one feed, so corrective action does not wait for the next surveillance visit.</p>
-        <a class="play-link" href="#services"><i>▶</i> See how it works</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="suite">
-    <div class="band-head wrap">
-      <p class="band-kicker">One organisation, one site hierarchy</p>
-      <h2>Better control at the right time.</h2>
-      <div class="suite-tabs" role="tablist" aria-label="OHS Suite views">
-        <button class="suite-tab is-active" type="button" data-suite-tab data-suite="audits" aria-selected="true">Field Audits</button>
-        <button class="suite-tab" type="button" data-suite-tab data-suite="permits" aria-selected="false">Permit Approvals</button>
-        <button class="suite-tab" type="button" data-suite-tab data-suite="capa" aria-selected="false">Incident CAPA</button>
-      </div>
-    </div>
-    <div class="suite-stage">
-      <div class="suite-card" data-suite-panel data-suite="audits">
-        <div class="suite-top">
-          <div class="suite-brand">
-            <img src="assets/img/weehs-mark.svg" alt="">
-            <div><strong>OHS Suite</strong><span>Field audit window open this week</span></div>
-          </div>
-          <a class="btn btn-orange btn-nav" href="/pay/?product=ohs-suite">View suite</a>
-        </div>
-        <div class="suite-people">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="stack"><i style="background:#E23B2F">FO</i><i style="background:#2563EB">IA</i><i style="background:#4338CA">HR</i></span>
-            3 programmes are waiting for a site walk this week
-          </div>
-          <span>›</span>
-        </div>
-        <div class="mini-grid">
-          <article class="mini-card"><h3>Field audits</h3><p>Plan the round, capture evidence and keep the clause map with the finding.</p></article>
-          <article class="mini-card"><h3>Site hierarchy</h3><p>One organisation, one user list and one view across every plant.</p></article>
-          <article class="mini-card"><h3>Close the loop</h3><p>Owners, due dates and verification stay attached to the original finding.</p></article>
-        </div>
-      </div>
-      <div class="suite-card" data-suite-panel data-suite="permits" hidden>
-        <div class="suite-top">
-          <div class="suite-brand">
-            <img src="assets/img/weehs-mark.svg" alt="">
-            <div><strong>OHS Suite</strong><span>Permit approvals across Engineering and Operations</span></div>
-          </div>
-          <a class="btn btn-orange btn-nav" href="/pay/?product=permit-to-work">View permits</a>
-        </div>
-        <div class="suite-people">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="stack"><i style="background:#F97316">PT</i><i style="background:#1D1B17">LO</i><i style="background:#E23B2F">FM</i></span>
-            Dual-team sign-off is open on high-risk work this shift
-          </div>
-          <span>›</span>
-        </div>
-        <div class="mini-grid">
-          <article class="mini-card"><h3>Raise permits</h3><p>Hot work, confined space, height and electrical permits with checklists.</p></article>
-          <article class="mini-card"><h3>Approvals</h3><p>Engineering and Operations sign-off stays on the same record.</p></article>
-          <article class="mini-card"><h3>Auto-expiry</h3><p>Live status and printable records for the work site.</p></article>
-        </div>
-      </div>
-      <div class="suite-card" data-suite-panel data-suite="capa" hidden>
-        <div class="suite-top">
-          <div class="suite-brand">
-            <img src="assets/img/weehs-mark.svg" alt="">
-            <div><strong>OHS Suite</strong><span>Incident investigation and corrective action</span></div>
-          </div>
-          <a class="btn btn-orange btn-nav" href="/pay/?product=iso-45001-auditor">View CAPA</a>
-        </div>
-        <div class="suite-people">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="stack"><i style="background:#2563EB">IA</i><i style="background:#4338CA">HR</i><i style="background:#C0442C">OS</i></span>
-            Open actions stay visible until verification is complete
-          </div>
-          <span>›</span>
-        </div>
-        <div class="mini-grid">
-          <article class="mini-card"><h3>Report</h3><p>Capture the event, the location and the people involved.</p></article>
-          <article class="mini-card"><h3>Investigate</h3><p>Root cause and hierarchy of controls stay with the record.</p></article>
-          <article class="mini-card"><h3>Verify</h3><p>CAPA owners close the action only after evidence is attached.</p></article>
-        </div>
-      </div>
-    </div>
-    <p class="band-note">Complete OHS Suite — ₹25,000 / month. Every module, one user list, one site hierarchy.</p>
-  </section>
-
-  <section class="pricing" id="pricing">
+  <section class="section" id="products">
     <div class="wrap">
-      <header class="pricing-head">
-        <h2 class="section-title">Platforms priced for monthly site programmes</h2>
-        <p class="section-lead">Confirmed INR monthly pricing. Subscribe on the payment page by UPI or bank transfer, then share the UTR so WE EHS can activate the workspace.</p>
+      <header class="section-head">
+        <p class="eyebrow">Products</p>
+        <h2>Six platforms for the programmes industrial sites already run.</h2>
+        <p class="section-lead">Each product supports a live WE EHS service. Open the real screens below, then subscribe on the payment page.</p>
+      </header>
+      <div class="service-grid">
+        <article class="service-card liquid-glass"><p class="num">01</p><h3>Fire Marshal</h3><p>QR-tracked extinguishers, inspection rounds, refill dates and defect evidence.</p></article>
+        <article class="service-card liquid-glass"><p class="num">02</p><h3>HECP LOTO</h3><p>Lockout procedures, isolation points, energy tags and an auditable execution log.</p></article>
+        <article class="service-card liquid-glass"><p class="num">03</p><h3>Permit to Work</h3><p>Hot work, confined space, height and electrical permits with dual-team approval.</p></article>
+        <article class="service-card liquid-glass"><p class="num">04</p><h3>ISO 45001 Auditor</h3><p>Audit plans, clause-mapped findings and CAPA through verified closure.</p></article>
+        <article class="service-card liquid-glass"><p class="num">05</p><h3>HIRA</h3><p>Hazard identification, 5×5 scoring, hierarchy of controls and residual risk.</p></article>
+        <article class="service-card liquid-glass"><p class="num">06</p><h3>Complete OHS Suite</h3><p>Every module under one organisation, user list and site hierarchy.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Real screens</p>
+        <h2>Inspect the live WE EHS workspaces.</h2>
+        <p class="section-lead">These captures come from the live apps. Click any screen to zoom.</p>
+      </header>
+      <div class="product-tabs" role="tablist" aria-label="Choose a product">
+        <button class="tab is-active" type="button" data-product-tab="fire-marshal">Fire Marshal</button>
+        <button class="tab" type="button" data-product-tab="hecp">HECP LOTO</button>
+        <button class="tab" type="button" data-product-tab="permit-to-work">Permit to Work</button>
+        <button class="tab" type="button" data-product-tab="iso-45001-auditor">ISO 45001 Auditor</button>
+        <button class="tab" type="button" data-product-tab="hira">HIRA</button>
+        <button class="tab" type="button" data-product-tab="ohs-suite">OHS Suite</button>
+      </div>
+      <div class="showcase">
+        <div class="thumb-list" data-thumbs></div>
+        <figure class="shot-frame liquid-glass">
+          <img data-shot alt="WE EHS product screen">
+          <figcaption class="note" data-shot-caption></figcaption>
+          <p class="note" data-shot-note></p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="suite">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Complete OHS Suite</p>
+        <h2>One organisation. Every module. ₹25,000 / month.</h2>
+        <p class="section-lead">The suite keeps Fire Marshal, HECP LOTO, Permit to Work, ISO 45001 Auditor and HIRA on one user list and one site hierarchy.</p>
+      </header>
+      <div class="suite-grid">
+        <figure class="liquid-glass"><img src="assets/screens/fire-marshal-dashboard.png" alt="Fire Marshal dashboard"><figcaption>Fire Marshal</figcaption></figure>
+        <figure class="liquid-glass"><img src="assets/screens/hecp-dashboard.png" alt="HECP LOTO dashboard"><figcaption>HECP LOTO</figcaption></figure>
+        <figure class="liquid-glass"><img src="assets/screens/permits-dashboard.png" alt="Permit to Work dashboard"><figcaption>Permit to Work</figcaption></figure>
+        <figure class="liquid-glass"><img src="assets/screens/audit-hub.png" alt="ISO 45001 audit hub"><figcaption>ISO 45001 Auditor</figcaption></figure>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="/pay/?product=ohs-suite">Subscribe to the suite <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Confirmed monthly INR pricing.</h2>
+        <p class="section-lead">Subscribe by UPI or bank transfer, then share the UTR so WE EHS can activate the workspace.</p>
       </header>
       <div class="price-grid">
-        <article class="price-card">
+        <article class="price-card liquid-glass">
           <h3>Fire Marshal</h3>
           <p>Fire extinguisher and fire equipment management.</p>
           <p class="price">₹5,000 / month</p>
-          <ul>
-            <li>QR-tracked extinguishers and equipment</li>
-            <li>Inspection, refill and hydro-test dates</li>
-            <li>Defect capture with photo evidence</li>
-          </ul>
-          <div class="price-actions">
-            <a class="btn btn-orange btn-nav" href="/pay/?product=fire-marshal">Subscribe</a>
-            <a class="btn btn-ghost btn-nav" href="#enquiry">Enquire</a>
-          </div>
+          <ul><li>QR-tracked equipment</li><li>Inspection, refill and hydro-test dates</li><li>Defect capture with photo evidence</li></ul>
+          <a class="btn btn-primary" href="/pay/?product=fire-marshal">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
         </article>
-        <article class="price-card">
+        <article class="price-card liquid-glass">
           <h3>HECP LOTO</h3>
           <p>Hazardous energy control and lockout / tagout.</p>
           <p class="price">₹5,000 / month</p>
-          <ul>
-            <li>Isolation procedures and point register</li>
-            <li>Shop-floor energy tags and QR codes</li>
-            <li>Auditable isolation and de-isolation log</li>
-          </ul>
-          <div class="price-actions">
-            <a class="btn btn-orange btn-nav" href="/pay/?product=hecp">Subscribe</a>
-            <a class="btn btn-ghost btn-nav" href="#enquiry">Enquire</a>
-          </div>
+          <ul><li>Isolation procedures and point register</li><li>Shop-floor energy tags and QR codes</li><li>Auditable isolation log</li></ul>
+          <a class="btn btn-primary" href="/pay/?product=hecp">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
         </article>
-        <article class="price-card">
+        <article class="price-card liquid-glass">
           <h3>Online Permit to Work</h3>
           <p>Hot work, confined space, height and electrical permits.</p>
           <p class="price">₹5,000 / month</p>
-          <ul>
-            <li>Digital permits with PPE checklists</li>
-            <li>Engineering and Operations approval</li>
-            <li>Live status, expiry and audit trail</li>
-          </ul>
-          <div class="price-actions">
-            <a class="btn btn-orange btn-nav" href="/pay/?product=permit-to-work">Subscribe</a>
-            <a class="btn btn-ghost btn-nav" href="#enquiry">Enquire</a>
-          </div>
+          <ul><li>Digital permits with PPE checklists</li><li>Engineering and Operations approval</li><li>Live status and audit trail</li></ul>
+          <a class="btn btn-primary" href="/pay/?product=permit-to-work">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
         </article>
-        <article class="price-card">
+        <article class="price-card liquid-glass">
           <h3>ISO 45001 Auditor</h3>
           <p>Internal audit portal for findings and CAPA.</p>
           <p class="price">₹5,000 / month</p>
-          <ul>
-            <li>Audit schedule and execution matrix</li>
-            <li>Clause-mapped findings by severity</li>
-            <li>CAPA owners, due dates and closure</li>
-          </ul>
-          <div class="price-actions">
-            <a class="btn btn-orange btn-nav" href="/pay/?product=iso-45001-auditor">Subscribe</a>
-            <a class="btn btn-ghost btn-nav" href="#enquiry">Enquire</a>
-          </div>
+          <ul><li>Audit schedule and execution matrix</li><li>Clause-mapped findings</li><li>CAPA owners, due dates and closure</li></ul>
+          <a class="btn btn-primary" href="/pay/?product=iso-45001-auditor">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
         </article>
-        <article class="price-card">
+        <article class="price-card liquid-glass">
           <h3>HIRA</h3>
           <p>Hazard identification and risk assessment.</p>
           <p class="price">₹5,000 / month</p>
-          <ul>
-            <li>Structured hazard identification</li>
-            <li>5×5 matrix with ALARP handling</li>
-            <li>Hierarchy of controls and residual risk</li>
-          </ul>
-          <div class="price-actions">
-            <a class="btn btn-orange btn-nav" href="/pay/?product=hira">Subscribe</a>
-            <a class="btn btn-ghost btn-nav" href="#enquiry">Enquire</a>
-          </div>
+          <ul><li>Structured hazard identification</li><li>5×5 matrix with ALARP handling</li><li>Hierarchy of controls and residual risk</li></ul>
+          <a class="btn btn-primary" href="/pay/?product=hira">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
         </article>
-        <article class="price-card featured">
+        <article class="price-card liquid-glass featured">
           <h3>Complete OHS Suite</h3>
           <p>Every module under one organisation and site hierarchy.</p>
           <p class="price">₹25,000 / month</p>
-          <ul>
-            <li>Fire, LOTO, permits, audits and HIRA</li>
-            <li>Incidents, training and cross-module dashboards</li>
-            <li>One user list and role-based access</li>
-          </ul>
-          <div class="price-actions">
-            <a class="btn btn-orange btn-nav" href="/pay/?product=ohs-suite">Subscribe</a>
-            <a class="btn btn-white btn-nav" href="#enquiry">Enquire</a>
-          </div>
+          <ul><li>Fire, LOTO, permits, audits and HIRA</li><li>Cross-module dashboards</li><li>One user list and role-based access</li></ul>
+          <a class="btn btn-primary" href="/pay/?product=ohs-suite">Subscribe <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="services" id="services">
-    <div class="wrap service-grid">
-      <article class="edit-card">
-        <div class="mark-row">
-          <span class="chip">NFPA</span>
-          <span class="chip">Factories Act</span>
-        </div>
-        <h3>Fire safety and hazardous energy programmes, delivered on site.</h3>
-        <p>WE EHS designs and runs fire equipment audits, refill and hydro-test control, and HECP / LOTO programme implementation. The same work is supported by Fire Marshal and HECP LOTO when the site wants a live register.</p>
-        <a class="play-link" href="#enquiry"><i>▶</i> Talk to WE EHS</a>
-      </article>
-      <article class="edit-card">
-        <div class="mark-row">
-          <span class="chip">ISO 45001</span>
-          <span class="chip">ISO 14001</span>
-        </div>
-        <h3>ISO 45001 internal audits, gap assessments and HIRA that stay with the evidence.</h3>
-        <p>Internal audits, clause-mapped findings, CAPA and 5×5 risk assessment are run as practitioner work first. ISO 45001 Auditor and HIRA keep the records ready for surveillance and management review.</p>
-        <a class="play-link" href="#enquiry"><i>▶</i> Request an audit conversation</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="modules" id="modules">
+  <section class="section" id="services">
     <div class="wrap">
-      <header class="modules-head">
-        <h2 class="section-title">Core platform modules</h2>
+      <header class="section-head">
+        <p class="eyebrow">Consulting</p>
+        <h2>Practitioner-led EHS services, then the software that keeps the record.</h2>
       </header>
-      <div class="module-grid">
-        <a class="module-card" data-tilt-card href="/pay/?product=fire-marshal"><img src="assets/img/logos/fire-marshal.svg" alt=""><strong>Fire Marshal</strong><span>Equipment, QR rounds, defects</span></a>
-        <a class="module-card" data-tilt-card href="/pay/?product=hecp"><img src="assets/img/logos/hecp.svg" alt=""><strong>HECP LOTO</strong><span>Procedures, tags, isolations</span></a>
-        <a class="module-card" data-tilt-card href="/pay/?product=permit-to-work"><img src="assets/img/logos/permit-to-work.svg" alt=""><strong>Permit to Work</strong><span>High-risk work approvals</span></a>
-        <a class="module-card" data-tilt-card href="/pay/?product=iso-45001-auditor"><img src="assets/img/logos/iso-45001-auditor.svg" alt=""><strong>ISO 45001 Auditor</strong><span>Findings and CAPA</span></a>
-        <a class="module-card" data-tilt-card href="/pay/?product=hira"><img src="assets/img/logos/hira.svg" alt=""><strong>HIRA</strong><span>5×5 risk and residual risk</span></a>
-        <a class="module-card" data-tilt-card href="/pay/?product=ohs-suite"><img src="assets/img/weehs-mark.svg" alt=""><strong>OHS Suite</strong><span>One organisation, every module</span></a>
-        <a class="module-card" data-tilt-card href="#services"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32" width="36" height="36"><rect width="32" height="32" rx="8" fill="#111"/><path d="M8 22V12l8-5 8 5v10H8Z" fill="none" stroke="#FD4E25" stroke-width="2"/><path d="M13 22v-6h6v6" fill="#FD4E25"/></svg></span><strong>Field audits</strong><span>Site walks and evidence</span></a>
-        <a class="module-card" data-tilt-card href="#enquiry"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32" width="36" height="36"><rect width="32" height="32" rx="8" fill="#FD4E25"/><path d="M10 12h12v9H10z" fill="#fff"/><path d="M13 21v3l4-3" fill="#fff"/></svg></span><strong>Consulting</strong><span>Programme design and rollout</span></a>
+      <div class="service-grid">
+        <article class="service-card liquid-glass"><p class="num">01</p><h3>Fire safety equipment audits</h3><p>Register extinguishers and fire equipment, plan inspection rounds and keep refill and hydro-test evidence for each site.</p></article>
+        <article class="service-card liquid-glass"><p class="num">02</p><h3>HECP / LOTO programme design</h3><p>Document isolation procedures, maintain the isolation-point register and issue shop-floor energy tags.</p></article>
+        <article class="service-card liquid-glass"><p class="num">03</p><h3>Permit-to-work governance</h3><p>Raise, review and close high-risk work permits with a clear approval trail across every team.</p></article>
+        <article class="service-card liquid-glass"><p class="num">04</p><h3>ISO 45001 internal audits</h3><p>Plan internal audits, record clause-mapped findings and drive corrective actions to verified closure.</p></article>
+        <article class="service-card liquid-glass"><p class="num">05</p><h3>HIRA and residual risk</h3><p>Identify hazards, score risk on a 5×5 matrix and track residual risk after controls are in place.</p></article>
+        <article class="service-card liquid-glass"><p class="num">06</p><h3>OHS programme rollout</h3><p>Bring the modules under one organisation, user list and site hierarchy, with admin approvals and cross-module reporting.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="band dash-band">
-    <div class="band-head wrap">
-      <h2>Keep every site compliant and audit-ready</h2>
-      <p class="section-lead">A live OHSMS view of inspections, permits, isolations and open CAPA — ready for the next audit.</p>
-      <p style="margin-top:22px"><a class="btn btn-white btn-lg" href="#pricing">View Pricing</a></p>
-    </div>
-    <div class="dash-wrap">
-      <div class="dash tilt" data-tilt>
-        <div class="dash-chrome">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="dash-url">suite.weehs.org</span>
-        </div>
-        <div class="dash-body">
-          <aside class="dash-side">
-            <b>OHS Suite</b>
-            <span class="is-on">Overview</span>
-            <span>Fire Marshal</span>
-            <span>HECP LOTO</span>
-            <span>Permits</span>
-            <span>Audits</span>
-            <span>HIRA</span>
-          </aside>
-          <div class="dash-main">
-            <div class="dash-toolbar"><strong>Site compliance</strong><span>Last 30 days</span></div>
-            <div class="dash-cards">
-              <article class="dash-item">
-                <span>Fire equipment</span>
-                <h3>Inspection rounds</h3>
-                <p>In progress 43 · Closed 16</p>
-                <div class="bar"><i style="width:72%"></i></div>
-              </article>
-              <article class="dash-item">
-                <span>Permit to Work</span>
-                <h3>Open permits</h3>
-                <p>Live 18 · Expiring 4</p>
-                <div class="bar"><i style="width:58%"></i></div>
-              </article>
-              <article class="dash-item">
-                <span>ISO 45001</span>
-                <h3>CAPA ageing</h3>
-                <p>Open 9 · Verified 22</p>
-                <div class="bar"><i style="width:64%"></i></div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="wrap">
-      <img src="assets/img/weehs-mark.svg" alt="">
-      <h2>Keep every programme visible and audit-ready</h2>
-      <p class="section-lead">Enquire for a walkthrough, or subscribe on the payment page.</p>
-      <div class="final-cta">
-        <a class="btn btn-ghost btn-lg" href="#enquiry">Enquire</a>
-        <a class="btn btn-orange btn-lg" href="/pay/">Subscribe</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="enquire" id="enquiry">
+  <section class="section" id="enquiry">
     <div class="wrap enquire-grid">
       <div>
-        <span class="eyebrow">Contact</span>
-        <h2 class="section-title">Speak with WE EHS about your sites</h2>
-        <p class="section-lead">Tell us about your plants, the programmes you need to control, and the outcome you need. We reply on fit, effort and next steps.</p>
+        <p class="eyebrow">Contact</p>
+        <h2>Speak with WE EHS about your sites</h2>
+        <p class="section-lead">Tell us about your plants, the programmes you need to control, and the outcome you need.</p>
         <div class="contact-list">
           <div>Email<br><a href="mailto:info@weehs.org">info@weehs.org</a></div>
           <div>Phone<br><a href="tel:+917793966625">+91 77939 66625</a></div>
           <div>Payment<br><a href="/pay/">UPI and bank transfer details</a></div>
         </div>
       </div>
-      <form class="form" data-enquiry-form novalidate>
+      <form class="form liquid-glass" data-enquiry-form novalidate>
         <h3>Enquire</h3>
-        <div class="field">
-          <label for="eq-name">Your name *</label>
-          <input id="eq-name" name="name" type="text" autocomplete="name" required>
+        <div class="field"><label for="eq-name">Your name *</label><input id="eq-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="eq-email">Work email *</label><input id="eq-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="eq-phone">Phone</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel"></div>
         </div>
         <div class="grid-2">
-          <div class="field">
-            <label for="eq-email">Work email *</label>
-            <input id="eq-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="eq-phone">Phone</label>
-            <input id="eq-phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="eq-org">Organisation *</label>
-            <input id="eq-org" name="organisation" type="text" autocomplete="organization" required>
-          </div>
+          <div class="field"><label for="eq-org">Organisation *</label><input id="eq-org" name="organisation" type="text" autocomplete="organization" required></div>
           <div class="field">
             <label for="eq-product">Platform of interest *</label>
             <select id="eq-product" name="product" required>
@@ -504,12 +416,9 @@
             </select>
           </div>
         </div>
-        <div class="field">
-          <label for="eq-message">How can we help? *</label>
-          <textarea id="eq-message" name="message" rows="4" required></textarea>
-        </div>
+        <div class="field"><label for="eq-message">How can we help? *</label><textarea id="eq-message" name="message" rows="4" required></textarea></div>
         <label class="check"><input type="checkbox" name="consent" value="yes" required> I agree that WE EHS may contact me about this enquiry.</label>
-        <button class="btn btn-orange btn-lg btn-block" type="submit">Send enquiry</button>
+        <button class="btn btn-primary btn-block" type="submit">Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
         <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -519,17 +428,14 @@
 <footer class="footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="#top">
-        <img src="assets/img/weehs-mark.svg" alt="" width="32" height="32">
-        <span>WE EHS</span>
-      </a>
-      <p class="footer-note">Environment, Health &amp; Safety services and digital solutions for industrial sites that need compliant, audit-ready programmes.</p>
+      <a class="brand" href="#top"><img src="assets/img/wehs-logo.svg" alt="" width="40" height="40"><strong>WE EHS</strong></a>
+      <p class="section-lead" style="margin-top:12px">Environment, Health &amp; Safety services and digital solutions for industrial sites that need compliant, audit-ready programmes.</p>
     </div>
     <nav aria-label="Product">
       <h4>Product</h4>
       <ul>
-        <li><a href="#products">Modules</a></li>
-        <li><a href="#suite">OHS Suite</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#screens">Real screens</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="/pay/">Payment</a></li>
       </ul>
@@ -556,7 +462,11 @@
   </div>
 </footer>
 
+<div class="lightbox" data-lightbox hidden>
+  <button class="icon-btn" type="button" data-lightbox-close aria-label="Close zoom">×</button>
+  <img data-lightbox-img alt="">
+</div>
+
 <script src="assets/js/landing.js"></script>
-<script type="module" src="assets/js/hero-3d.js"></script>
 </body>
 </html>
