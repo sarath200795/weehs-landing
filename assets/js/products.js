@@ -191,7 +191,10 @@ window.WEEHS_PRODUCTS = [
     ],
     idealFor: 'EHS teams, process safety, activity owners',
     screens: [
-      { src: 'assets/screens/hira-register.png', caption: 'HIRA — register organization' }
+      { src: 'assets/screens/hira-dashboard.png', caption: 'HIRA — Dashboard' },
+      { src: 'assets/screens/hira-assessment.png', caption: 'HIRA — Risk Assessment' },
+      { src: 'assets/screens/hira-action-tracker.png', caption: 'HIRA — Action Tracker' },
+      { src: 'assets/screens/hira-pdf-export.png', caption: 'HIRA — PDF Export' }
     ]
   },
   {

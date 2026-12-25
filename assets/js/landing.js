@@ -116,7 +116,10 @@
       { src: 'assets/screens/audit-capa.png', caption: 'ISO 45001 Auditor — CAPA tracker' }
     ],
     'hira': [
-      { src: 'assets/screens/hira-register.png', caption: 'HIRA workspace preview' }
+      { src: 'assets/screens/hira-dashboard.png', caption: 'HIRA — Dashboard' },
+      { src: 'assets/screens/hira-assessment.png', caption: 'HIRA — Risk Assessment' },
+      { src: 'assets/screens/hira-action-tracker.png', caption: 'HIRA — Action Tracker' },
+      { src: 'assets/screens/hira-pdf-export.png', caption: 'HIRA — PDF Export' }
     ],
     'ohs-suite': [
       { src: 'assets/screens/fire-marshal-dashboard.png', caption: 'OHS Suite — Fire Marshal module' },
@@ -149,11 +152,9 @@
       btn.addEventListener('click', function () { show(Number(btn.getAttribute('data-thumb'))); });
     });
     if (note) {
-      note.textContent = id === 'hira'
-        ? 'HIRA workspace preview. This is the live HIRA registration screen until an in-app capture is published.'
-        : id === 'ohs-suite'
-          ? 'Complete OHS Suite unifies the live module screens under one organisation and site hierarchy.'
-          : '';
+      note.textContent = id === 'ohs-suite'
+        ? 'Complete OHS Suite unifies the live module screens under one organisation and site hierarchy.'
+        : '';
     }
     if (shots[0]) show(0);
   }
@@ -212,36 +213,130 @@
     }, { passive: true });
   }
 
+  function isEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   function initEnquiry() {
     var form = $('[data-enquiry-form]');
     if (!form) return;
     var status = $('[data-form-status]', form);
+    var confirmBox = $('[data-enquiry-confirm]', form);
+    var submitBtn = $('[data-enquiry-submit]', form);
+    var submitHtml = submitBtn ? submitBtn.innerHTML : '';
+    var sending = false;
+    var ENDPOINT = 'https://formsubmit.co/ajax/info@weehs.org';
+    var PHONE = '+91 77939 66625';
+
+    function setStatus(message, kind) {
+      if (!status) return;
+      status.textContent = message || '';
+      status.className = 'form-status' + (kind ? ' is-' + kind : '');
+    }
+
+    function setSending(on) {
+      sending = on;
+      if (!submitBtn) return;
+      submitBtn.disabled = on;
+      submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+      submitBtn.innerHTML = on ? 'Sending…' : submitHtml;
+    }
+
+    function showConfirm(data) {
+      if (!confirmBox) return;
+      confirmBox.hidden = false;
+      confirmBox.innerHTML =
+        '<p class="enquiry-confirm-kicker">Enquiry sent</p>' +
+        '<h4>WE EHS has your details</h4>' +
+        '<dl>' +
+          '<div><dt>Name</dt><dd>' + escapeHtml(data.name) + '</dd></div>' +
+          '<div><dt>Work email</dt><dd>' + escapeHtml(data.email) + '</dd></div>' +
+          '<div><dt>Phone number</dt><dd>' + escapeHtml(data.phone || 'Not provided') + '</dd></div>' +
+          '<div><dt>Company / Site</dt><dd>' + escapeHtml(data.organisation) + '</dd></div>' +
+          '<div><dt>Platform of interest</dt><dd>' + escapeHtml(data.product) + '</dd></div>' +
+          '<div><dt>Message / Requirements</dt><dd>' + escapeHtml(data.message) + '</dd></div>' +
+        '</dl>' +
+        '<p>We will reply to ' + escapeHtml(data.email) + '. If you need a faster response, call <a href="tel:+917793966625">' + PHONE + '</a>.</p>';
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending) return;
+
+      var honeyField = form.elements.namedItem('_honey');
+      var honey = honeyField ? String(honeyField.value || '') : '';
       var data = {
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        phone: form.phone.value.trim(),
-        organisation: form.organisation.value.trim(),
-        product: form.product.value,
-        message: form.message.value.trim(),
-        consent: form.consent.checked
+        name: form.elements.namedItem('name').value.trim(),
+        email: form.elements.namedItem('email').value.trim(),
+        phone: form.elements.namedItem('phone').value.trim(),
+        organisation: form.elements.namedItem('organisation').value.trim(),
+        product: form.elements.namedItem('product').value,
+        message: form.elements.namedItem('message').value.trim(),
+        consent: form.elements.namedItem('consent').checked
       };
+
+      if (confirmBox) {
+        confirmBox.hidden = true;
+        confirmBox.innerHTML = '';
+      }
+
       if (!data.name || !data.email || !data.organisation || !data.product || !data.message || !data.consent) {
-        status.textContent = 'Please complete the required fields and consent.';
+        setStatus('Please complete the required fields and consent.', 'error');
         return;
       }
+      if (!isEmail(data.email)) {
+        setStatus('Enter a valid work email address.', 'error');
+        return;
+      }
+
       var leads = [];
       try { leads = JSON.parse(localStorage.getItem('weehs_enquiry') || '[]'); } catch (err) { leads = []; }
       leads.push({ id: 'eq_' + Date.now(), at: new Date().toISOString(), data: data });
       localStorage.setItem('weehs_enquiry', JSON.stringify(leads));
-      var subject = encodeURIComponent('WE EHS enquiry — ' + data.product);
-      var body = encodeURIComponent(
-        'Name: ' + data.name + '\nOrganisation: ' + data.organisation + '\nEmail: ' + data.email +
-        '\nPhone: ' + data.phone + '\nPlatform: ' + data.product + '\n\n' + data.message
-      );
-      status.textContent = 'Opening your email client to send this enquiry to info@weehs.org.';
-      window.location.href = 'mailto:info@weehs.org?subject=' + subject + '&body=' + body;
+
+      var payload = {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        organisation: data.organisation,
+        product: data.product,
+        message: data.message,
+        _subject: 'New WE EHS Enquiry — ' + data.product + ' (' + data.name + ')',
+        _replyto: data.email,
+        _template: 'table',
+        _captcha: 'false',
+        _honey: honey
+      };
+
+      setSending(true);
+      setStatus('Sending your enquiry to WE EHS…', 'pending');
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Enquiry request failed');
+        form.reset();
+        setStatus('', '');
+        showConfirm(data);
+        if (confirmBox && confirmBox.scrollIntoView) {
+          confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }).catch(function () {
+        setStatus('We could not send this enquiry. Please retry, or call ' + PHONE + '.', 'error');
+      }).then(function () {
+        setSending(false);
+      });
     });
   }
 
