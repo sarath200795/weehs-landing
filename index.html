@@ -437,13 +437,17 @@
       </div>
       <form class="form liquid-glass" data-enquiry-form novalidate>
         <h3>Enquire</h3>
+        <div class="hp-field" aria-hidden="true">
+          <label for="eq-honey">Leave this field empty</label>
+          <input id="eq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div class="field"><label for="eq-name">Your name *</label><input id="eq-name" name="name" type="text" autocomplete="name" required></div>
         <div class="grid-2">
           <div class="field"><label for="eq-email">Work email *</label><input id="eq-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="eq-phone">Phone</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="eq-phone">Phone number</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel"></div>
         </div>
         <div class="grid-2">
-          <div class="field"><label for="eq-org">Organisation *</label><input id="eq-org" name="organisation" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="eq-org">Company / Site *</label><input id="eq-org" name="organisation" type="text" autocomplete="organization" required></div>
           <div class="field">
             <label for="eq-product">Platform of interest *</label>
             <select id="eq-product" name="product" required>
@@ -458,10 +462,11 @@
             </select>
           </div>
         </div>
-        <div class="field"><label for="eq-message">How can we help? *</label><textarea id="eq-message" name="message" rows="4" required></textarea></div>
+        <div class="field"><label for="eq-message">Message / Requirements *</label><textarea id="eq-message" name="message" rows="4" required></textarea></div>
         <label class="check"><input type="checkbox" name="consent" value="yes" required> I agree that WE EHS may contact me about this enquiry.</label>
-        <button class="btn btn-primary btn-block" type="submit">Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-primary btn-block" type="submit" data-enquiry-submit>Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
         <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        <div class="enquiry-confirm liquid-glass" data-enquiry-confirm hidden></div>
       </form>
     </div>
   </section>
