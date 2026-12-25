@@ -4,15 +4,17 @@ Static marketing site for the WE EHS product family. No build step, no framework
 open `index.html` (or serve the folder) and it runs.
 
 ```
-index.html                 page structure
+index.html                 marketing landing page
 access.html                internal access-control console (not linked from the site)
 DEPLOY.md                  weehs.org domain + subdomain cutover runbook
 CNAME                      custom domain for GitHub Pages
 firebase.json, .firebaserc Firebase Hosting config
 robots.txt, sitemap.xml    for weehs.org
-assets/css/styles.css      all styling
+assets/css/landing.css     landing page styling
+assets/css/styles.css      payment, legal, platform and access pages
+assets/js/landing.js       landing slider, menu, screenshot tabs, lightbox and enquiry
 assets/js/products.js      product catalogue — the single source of truth
-assets/js/app.js           carousel, trial flow, session bar, feedback, enquiry
+assets/js/app.js           payment page, legal pages, trial and enquiry helpers
 assets/css/access.css      styling for access.html only
 assets/js/access.js        accounts, day counter, app + module permissions
 assets/screens/*.png       screenshots captured from the live apps
